@@ -37,6 +37,10 @@ const faqs: [string, string][] = [
     "In your own browser. We do not store your answers on our servers. The hirer link carries the briefing inside the link itself, so only include details you are happy for hirers to read.",
   ],
   [
+    "Can we do this for free?",
+    "Yes. You can meet the standard tier duties without buying anything: the government publishes free guidance and a free planning tool. HallReady is for venues that would rather answer plain questions and get a finished pack, a hirer briefing link and a log in under an hour. You can build and preview everything here for free too.",
+  ],
+  [
     "Is this legal advice?",
     "No. HallReady is an independent template tool built from the Act and the Home Office statutory guidance. It is not affiliated with the Home Office or the SIA. You decide what is right for your venue.",
   ],
@@ -331,7 +335,7 @@ export default function Home() {
         <div className="wrap split" style={{ alignItems: "start" }}>
           <div>
             <span className="eyebrow">What you get</span>
-            <h2>Everything the regulator could ask to see.</h2>
+            <h2>Everything in one place, ready to show.</h2>
             <p className="lead" style={{ marginBottom: 32 }}>
               One pack, in one place, that a new committee member can pick up and understand.
             </p>
