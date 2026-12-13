@@ -1,12 +1,12 @@
 # HallReady handoff
 
-Written 13 December 2026 so a co-founder can pick this up without any other context.
+Written 13 December 2026 (updated 16:30 the same day) so a co-founder can pick this up without any other context.
 
 ## What HallReady is
 
 A web app that helps volunteer-run village halls, churches and community venues meet the **standard tier** of Martyn's Law (Terrorism (Protection of Premises) Act 2025). Duties are expected to start in spring 2027.
 
-The venue answers plain questions. HallReady writes its four procedures (evacuation, invacuation, lockdown, communication) and puts them in a 13-page pack with capacity evidence, roles, a hire agreement clause, an SIA notification record, a briefing log and an annual review checklist. **What makes it different:** every venue gets a hirer briefing link and a QR poster. Hirers read a 2-minute briefing on their phone and get a confirmation code, which the venue writes in its log.
+The venue answers plain questions. HallReady writes its four procedures (evacuation, invacuation, lockdown, communication) and puts them in a 16-part pack with capacity evidence, roles, a hire agreement clause, an SIA notification record, a briefing log, an annual review checklist, cut-out volunteer briefing cards, a 10-minute briefing script and a floor-plan sheet. Unlocked venues can also download an editable Word copy. **What makes it different:** every venue gets a hirer briefing link and a QR poster. Hirers read a 2-minute briefing on their phone and get a confirmation code, which the venue writes in its log.
 
 Business model: free to build and preview. £49 per venue per year unlocks the clean pack, the hirer link, the QR poster, the code checker and the review reminder. (Pricing is still open: see "Decisions still open".)
 
@@ -19,6 +19,8 @@ Business model: free to build and preview. £49 per venue per year unlocks the c
 | Hosting | Vercel project `hallready` in Rafay's team. Ask Rafay to invite you to the team. |
 | Payments | Stripe (Rafay's account). Not switched on yet. |
 | Launch guide | `LAUNCH-GUIDE.md` in the repo |
+| Partner pitch and emails | `docs/PARTNER-PITCH.md` and Claude Doc https://claude.ai/artifact/6JZ8sNcGPRk1EGuWrL8HZm |
+| Email sign-ups | Private Vercel Blob store `hallready-signups`. Download a CSV at `/api/signups?key=ADMIN_KEY` (the key is in Vercel > hallready > Settings > Environment Variables) |
 | Business plans | Tetsuro's two PDFs: "Martyn's Law preparedness kit business plan" and "Compliance hub expansion plan" |
 
 **Deploying:** right now deploys are started by hand. To deploy on every push, Rafay should open Vercel, go to the hallready project's Settings, then Git, and connect `rafay101/hallready`.
@@ -34,6 +36,11 @@ Business model: free to build and preview. £49 per venue per year unlocks the c
 |---|---|
 | `src/app/page.tsx` | Home page |
 | `src/app/martyns-law/page.tsx` | Plain-English guide to the law |
+| `src/app/martyns-law/[slug]/page.tsx` + `src/lib/guides.ts` | Search pages for village halls, churches, sports clubs and pubs. Add a venue type by adding an entry to `guides.ts` |
+| `src/lib/samples.ts` | Sample answers: hall, church, club, pub (`/build?sample=church`) |
+| `src/lib/docx.ts` | Word export of the pack |
+| `src/components/SignUp.tsx`, `src/app/api/subscribe`, `api/signups` | Email sign-up, storage and CSV export |
+| `src/app/opengraph-image.tsx` | Link preview image for social shares |
 | `src/app/build/Builder.tsx` | 6-step question builder |
 | `src/app/pack/PackView.tsx` | The pack, unlock button, share link and QR, code checker |
 | `src/app/brief/BriefView.tsx` | The hirer briefing page |
@@ -52,6 +59,7 @@ Business model: free to build and preview. £49 per venue per year unlocks the c
 - Research on the law, the guidance and rivals (gov.uk free tool, SME Solutions, a £19 Payhip kit, Standard Tier Ltd, Four Drills, Wellinhand, Halo).
 - MVP built and tested end to end: scope check, builder, pack, print to PDF, hirer link, QR poster, code checker, calendar reminder.
 - Redesign (13 Dec): modern minimal look, illustrations, product screenshots, a comparison table, a fuller FAQ and the `/martyns-law` guide page.
+- Growth round (13 Dec, afternoon): email sign-up with consent on the scope check, home page and guides; sample answers for a church, sports club and pub; briefing cards, briefing script, floor-plan sheet and Word export in the pack; four search pages plus sitemap and robots; link preview image; design polish (warm single-hue greys, tinted shadows, left-aligned headings, no sideways scrolling on phones, bigger small text, slashed zeros, hanging quotes, hero fills the screen); privacy notice updated for sign-ups; partner pitch and three email templates.
 - Copy avoids "guaranteed compliant" claims, in line with the SIA's March 2026 warning about paid compliance packages.
 
 ## To do next, in order
@@ -59,12 +67,10 @@ Business model: free to build and preview. £49 per venue per year unlocks the c
 1. **Payments:** create the Stripe product and price, add the keys, and do a test purchase.
 2. **Business basics:** trading name, contact email (Terms and Privacy pages are drafts), sole trader or Ltd registration, a written split between the founders, ICO fee check.
 3. **Before the first sale:** a solicitor review of the pack wording and disclaimer, plus professional indemnity insurance (about £600 to £1,500 in total, per Tetsuro's plan).
-4. **Email capture** on the scope-check result, with clear consent, into a newsletter tool (Buttondown, Beehiiv or Resend). This is the core asset in the expansion plan and is not built yet.
-5. **Venue presets:** sample answers for a church, a sports club and a pub, not just a village hall.
-6. **Extras for the pack:** staff briefing cards, a 10-minute briefing script, a floor-plan template, and Word (.docx) export so venues can edit.
-7. **Search pages:** "Martyn's Law village hall", "...church", "...sports club", "invacuation plan template", "hirer briefing template".
-8. **Partners:** ACRE county advisers, dioceses, sports governing bodies, Pubwatch. Offer a free member webinar and a co-branded checker.
-9. **Deadline:** everything live by **31 January 2027**, since most sales will land in February and March.
+4. **Newsletter:** sign-ups are already being saved. Make a free Buttondown account, add its API key as `BUTTONDOWN_API_KEY` in Vercel, and new sign-ups are copied there automatically (import the CSV for earlier ones). Write a first "deadline update" email.
+5. **Search:** add the site to Google Search Console and submit `/sitemap.xml`. More pages worth adding to `guides.ts`: scout and guide huts, schools' community lettings, "invacuation plan template", "hirer briefing template".
+6. **Partners:** fill in names and contact details in the partner emails, then send to ACRE county advisers, dioceses and county sports partnerships. Offer a free member webinar and a co-branded page.
+7. **Deadline:** everything live by **31 January 2027**, since most sales will land in February and March.
 
 ## Decisions still open
 
