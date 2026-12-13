@@ -1,27 +1,45 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
+import { Logo } from "@/components/icons";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "HallReady: Martyn's Law procedures for village halls and churches",
+  metadataBase: new URL("https://hallready.vercel.app"),
+  title: "HallReady: Martyn's Law, sorted for village halls and churches",
   description:
-    "Build your Martyn's Law standard tier procedures in under an hour, then brief every hirer and volunteer with a link or QR code. Made for volunteer-run halls, churches and community venues.",
+    "Build your Martyn's Law standard tier procedures in under an hour, then brief every hirer and volunteer with one link or a QR poster. Made for volunteer-run halls, churches and community venues.",
+  openGraph: {
+    title: "HallReady: Martyn's Law, sorted for village halls and churches",
+    description: "Your four procedures, a hirer briefing link and the record that shows you did it. Build free in under an hour.",
+    type: "website",
+    locale: "en_GB",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB">
+    <html lang="en-GB" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body>
         <header className="site-head">
           <div className="wrap">
             <Link href="/" className="brand" aria-label="HallReady home">
-              <span className="brand-mark" aria-hidden="true">H</span>HallReady
+              <Logo />
+              <span className="brand-text">HallReady</span>
             </Link>
             <nav className="nav" aria-label="Main">
-              <Link href="/#how">How it works</Link>
-              <Link href="/#pricing">Pricing</Link>
-              <Link href="/build" className="btn accent" style={{ minHeight: 44 }}>
-                Start your pack
+              <Link href="/martyns-law" className="link">
+                The law explained
+              </Link>
+              <Link href="/#how" className="link">
+                How it works
+              </Link>
+              <Link href="/#pricing" className="link">
+                Pricing
+              </Link>
+              <Link href="/build" className="btn sm">
+                Start free
               </Link>
             </nav>
           </div>
@@ -29,7 +47,34 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <footer className="site-foot">
           <div className="wrap">
-            <p>
+            <div className="cols">
+              <div>
+                <Link href="/" className="brand" style={{ marginBottom: 14 }}>
+                  <Logo size={26} /> HallReady
+                </Link>
+                <p style={{ maxWidth: 380 }}>
+                  Martyn&apos;s Law procedures and hirer briefings for village halls, churches and community venues.
+                </p>
+              </div>
+              <div>
+                <h4>Product</h4>
+                <ul>
+                  <li><Link href="/build">Build your pack</Link></li>
+                  <li><Link href="/build?sample=1">See a sample</Link></li>
+                  <li><Link href="/#pricing">Pricing</Link></li>
+                </ul>
+              </div>
+              <div>
+                <h4>Learn</h4>
+                <ul>
+                  <li><Link href="/martyns-law">Martyn&apos;s Law explained</Link></li>
+                  <li><Link href="/#faq">Questions</Link></li>
+                  <li><Link href="/terms">Terms</Link></li>
+                  <li><Link href="/privacy">Privacy</Link></li>
+                </ul>
+              </div>
+            </div>
+            <p className="legal">
               HallReady is an independent tool. It is not affiliated with, or endorsed by, the Home Office or the Security
               Industry Authority. Our templates help you meet the standard tier duties of the Terrorism (Protection of
               Premises) Act 2025 but are not legal advice. Always check the{" "}
@@ -37,9 +82,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 official statutory guidance
               </a>
               .
-            </p>
-            <p>
-              <Link href="/terms">Terms</Link> · <Link href="/privacy">Privacy</Link>
             </p>
           </div>
         </footer>

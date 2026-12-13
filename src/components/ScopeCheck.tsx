@@ -2,12 +2,16 @@
 import { useState } from "react";
 import Link from "next/link";
 import { checkScope, ScopeInput } from "@/lib/scope";
+import { Arrow } from "./icons";
 
 export default function ScopeCheck() {
   const [i, setI] = useState<ScopeInput>({ publicAccess: "", building: "", peak: null, worshipOrSchool: false });
   const [shown, setShown] = useState(false);
   const r = checkScope(i);
-  const set = (p: Partial<ScopeInput>) => setI((x) => ({ ...x, ...p }));
+  const set = (p: Partial<ScopeInput>) => {
+    setShown(false);
+    setI((x) => ({ ...x, ...p }));
+  };
 
   return (
     <form
@@ -17,8 +21,9 @@ export default function ScopeCheck() {
         setShown(true);
       }}
     >
-      <h3>Does Martyn&apos;s Law apply to your venue?</h3>
-      <p className="small">A 30-second first check. Nothing is sent anywhere.</p>
+      <span className="eyebrow">30-second check</span>
+      <h3 style={{ fontSize: 26, marginBottom: 6 }}>Does Martyn&apos;s Law apply to you?</h3>
+      <p className="small" style={{ marginBottom: 24 }}>Four quick questions. Nothing is sent anywhere.</p>
       <div className="field">
         <label>Can members of the public come in?</label>
         <div className="choice" role="radiogroup">
@@ -31,8 +36,8 @@ export default function ScopeCheck() {
         </div>
       </div>
       <div className="field">
-        <label>Is it a building (not an open field)?</label>
-        <div className="choice">
+        <label>Is it a building, not an open field?</label>
+        <div className="choice" role="radiogroup">
           {(["yes", "no"] as const).map((v) => (
             <label key={v}>
               <input type="radio" name="b" checked={i.building === v} onChange={() => set({ building: v })} />
@@ -57,23 +62,22 @@ export default function ScopeCheck() {
         />
       </div>
       <div className="field">
-        <label className="choice" style={{ display: "flex" }}>
-          <span style={{ display: "flex", gap: 8, alignItems: "center", fontWeight: 600 }}>
-            <input type="checkbox" checked={i.worshipOrSchool} onChange={(e) => set({ worshipOrSchool: e.target.checked })} />
-            It&apos;s a place of worship or a school
-          </span>
+        <label className="check" style={{ fontWeight: 500 }}>
+          <input type="checkbox" checked={i.worshipOrSchool} onChange={(e) => set({ worshipOrSchool: e.target.checked })} />
+          It&apos;s a place of worship or a school
         </label>
       </div>
-      <button className="btn" type="submit">
+      <button className="btn" type="submit" style={{ width: "100%" }}>
         Check my venue
       </button>
       {shown && (
         <div className={`result ${r.tier}`} role="status">
-          <strong>{r.headline}.</strong> {r.detail}
+          <span className="rh">{r.headline}</span>
+          {r.detail}
           {r.tier === "standard" && (
-            <p style={{ marginTop: 12, marginBottom: 0 }}>
-              <Link href="/build" className="btn accent">
-                Build your procedures now
+            <p style={{ marginTop: 14, marginBottom: 0 }}>
+              <Link href="/build" className="btn accent sm">
+                Build your procedures <Arrow size={16} className="arrow" />
               </Link>
             </p>
           )}

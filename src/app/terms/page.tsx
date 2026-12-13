@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = { title: "Terms · HallReady" };
 export default function Terms() {
   return (
-    <main className="wrap narrow band">
+    <main className="wrap narrow legalpage">
       <h1>Terms of use</h1>
       <p className="small">Draft terms. Replace with reviewed terms before taking payments.</p>
       <h2>What you are buying</h2>

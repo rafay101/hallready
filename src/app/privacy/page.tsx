@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = { title: "Privacy · HallReady" };
 export default function Privacy() {
   return (
-    <main className="wrap narrow band">
+    <main className="wrap narrow legalpage">
       <h1>Privacy</h1>
       <p className="small">Draft notice. Add your business name and contact address before launch.</p>
       <p>Your answers are saved only in your own web browser. We do not receive or store them on our servers.</p>

@@ -5,6 +5,7 @@ import QRCode from "qrcode";
 import { Venue, emptyVenue, isUnlocked, loadVenue, setUnlocked } from "@/lib/venue";
 import { Block, buildPack, toBrief } from "@/lib/pack";
 import { confirmationCode, encodeBrief } from "@/lib/brief";
+import { Arrow, Calendar, Printer } from "@/components/icons";
 
 function BlockView({ b }: { b: Block }) {
   switch (b.kind) {
@@ -149,112 +150,124 @@ export default function PackView() {
     URL.revokeObjectURL(a.href);
   }
 
-  if (!ready) return <main className="wrap"><p style={{ padding: "40px 0" }}>Loading your pack…</p></main>;
+  if (!ready) return <main className="wrap"><p style={{ padding: "64px 0" }}>Loading your pack…</p></main>;
   const missing = !v.venueName.trim();
   const codeOk = check.name && check.date && check.code && confirmationCode(v.venueName, check.name, check.date) === check.code.trim().toUpperCase();
 
   return (
     <main className="wrap">
-      <div className="toolbar">
-        <Link href="/build" className="btn alt">
-          ← Edit answers
-        </Link>
-        <button className="btn" onClick={() => window.print()}>
-          Print or save as PDF
-        </button>
-        {unlocked && (
-          <button className="btn alt" onClick={downloadIcs}>
-            Add review reminder to calendar
+      <div className="packhead">
+        <div>
+          <span className="eyebrow">Your procedures pack</span>
+          <h1>{v.venueName.trim() || "Your venue"}</h1>
+        </div>
+        <div className="toolbar">
+          <Link href="/build" className="btn alt">
+            Edit answers
+          </Link>
+          <button className="btn" onClick={() => window.print()}>
+            <Printer size={18} /> Print or save PDF
           </button>
-        )}
+        </div>
       </div>
-      {status && (
-        <p role="status" className="unlock">
-          {status}
-        </p>
-      )}
-      {missing && (
-        <div className="unlock">
-          You haven&apos;t entered your venue yet, so this is a blank template. <Link href="/build">Start building</Link> or{" "}
-          <Link href="/build?sample=1">load the sample</Link>.
-        </div>
-      )}
-      {!unlocked && (
-        <div className="unlock no-print">
-          <strong>This is a free preview.</strong> Unlock for £49 a year per venue to remove the DRAFT watermark and get your
-          hirer briefing link and QR poster.
-          <div style={{ marginTop: 12 }}>
-            <button className="btn accent" onClick={buy}>
-              Unlock this venue: £49
-            </button>
-          </div>
-        </div>
-      )}
 
-      <section className="sheet no-print" aria-labelledby="hirer-h">
-        <span className="part">Share</span>
-        <h2 id="hirer-h">Hirer and volunteer briefing link</h2>
-        {unlocked ? (
-          <div className="qr">
-            {qr ? <img src={qr} alt="QR code for the briefing page" /> : <div />}
-            <div>
-              <p>
-                Send this link with every booking confirmation, or print the QR poster (Part L) and put it by the door.
-                Hirers read the one-page briefing and get a confirmation code to give you for your briefing log.
-              </p>
+      <div className="packgrid">
+        <div className="pack">
+          {status && (
+            <p role="status" className="notice">
+              {status}
+            </p>
+          )}
+          {missing && (
+            <div className="notice info">
+              You haven&apos;t entered your venue yet, so this is a blank template. <Link href="/build">Start building</Link> or{" "}
+              <Link href="/build?sample=1">load the sample hall</Link>.
+            </div>
+          )}
+          {sections.map((s) => (
+            <section className="sheet" key={s.id} id={s.id}>
+              {!unlocked && <div className="watermark" aria-hidden="true">DRAFT</div>}
+              <span className="part">{s.part}</span>
+              <h2>{s.title}</h2>
+              {s.intro && <p className="intro">{s.intro}</p>}
+              {s.blocks.map((b, i) => (
+                <BlockView key={i} b={b} />
+              ))}
+            </section>
+          ))}
+          {unlocked && qr && (
+            <section className="sheet" id="poster" style={{ textAlign: "center" }}>
+              <span className="part">Part L · QR poster</span>
+              <h2 style={{ fontSize: 44, marginTop: 24 }}>Running an event here?</h2>
+              <p style={{ fontSize: 22 }}>Scan to read the 2-minute safety briefing for {v.venueName || "this venue"}.</p>
+              <img src={qr} alt="QR code for the briefing page" style={{ width: 320, height: 320, margin: "24px auto" }} />
+              <p style={{ fontSize: 18 }}>In an emergency: Run, Hide, Tell. Call 999 when it is safe.</p>
+            </section>
+          )}
+        </div>
+
+        <aside className="packside no-print">
+          {!unlocked ? (
+            <div className="sidecard dark">
+              <span className="eyebrow" style={{ color: "#ff8a66" }}>Free preview</span>
+              <h3>Unlock this venue</h3>
+              <div className="price-mini">£49<span style={{ fontSize: 16, color: "#b6bac4", fontWeight: 400, letterSpacing: 0 }}> / year</span></div>
+              <p>Remove the DRAFT watermark and get your hirer briefing link, QR poster, code checker and review reminder.</p>
+              <button className="btn accent" style={{ width: "100%" }} onClick={buy}>
+                Unlock for £49 <Arrow size={16} className="arrow" />
+              </button>
+            </div>
+          ) : (
+            <div className="sidecard">
+              <span className="eyebrow">Share with hirers</span>
+              <h3>Briefing link</h3>
+              <p>Send it with every booking, or print the QR poster (Part L) for the door.</p>
+              {qr && (
+                <div className="qrbox">
+                  <img src={qr} alt="QR code for the briefing page" />
+                </div>
+              )}
               <div className="copy-field">
                 <input type="text" readOnly value={link} aria-label="Briefing link" />
-                <button
-                  className="btn"
-                  onClick={() => navigator.clipboard.writeText(link).then(() => setCopied(true)).catch(() => setCopied(false))}
-                >
+                <button className="btn sm" onClick={() => navigator.clipboard.writeText(link).then(() => setCopied(true)).catch(() => setCopied(false))}>
                   {copied ? "Copied" : "Copy"}
                 </button>
               </div>
-              <p className="small" style={{ marginTop: 8 }}>
-                If you change your answers, the link and QR code change too. Reprint the poster after each update.
+              <p className="small" style={{ marginTop: 10, marginBottom: 0 }}>
+                Change your answers and the link changes too. Reprint the poster after each update.
               </p>
             </div>
+          )}
+          {unlocked && (
+            <div className="sidecard">
+              <h3>Check a hirer&apos;s code</h3>
+              <div className="stack" style={{ gap: 8 }}>
+                <input type="text" placeholder="Name they entered" value={check.name} onChange={(e) => setCheck({ ...check, name: e.target.value })} aria-label="Name" />
+                <input type="date" value={check.date} onChange={(e) => setCheck({ ...check, date: e.target.value })} aria-label="Date" />
+                <input type="text" placeholder="Code" value={check.code} onChange={(e) => setCheck({ ...check, code: e.target.value })} aria-label="Code" />
+              </div>
+              {check.code && (
+                <p role="status" style={{ marginTop: 10, marginBottom: 0, fontWeight: 500, color: codeOk ? "var(--ok)" : "var(--muted)" }}>
+                  {codeOk ? "✓ Code matches. Add it to your briefing log." : "No match yet. Check the spelling and date."}
+                </p>
+              )}
+              <button className="btn alt sm" style={{ marginTop: 14 }} onClick={downloadIcs}>
+                <Calendar size={16} /> Add yearly review to calendar
+              </button>
+            </div>
+          )}
+          <div className="sidecard">
+            <h3>In this pack</h3>
+            <nav className="jump" aria-label="Pack sections">
+              {sections.map((s) => (
+                <a key={s.id} href={`#${s.id}`}>
+                  <span>{s.part}</span>
+                  {s.title.length > 34 ? s.title.slice(0, 32) + "…" : s.title}
+                </a>
+              ))}
+            </nav>
           </div>
-        ) : (
-          <p>Unlock to get a shareable briefing link and QR code for this venue.</p>
-        )}
-        {unlocked && (
-          <details>
-            <summary>Check a hirer&apos;s confirmation code</summary>
-            <div className="row2" style={{ marginTop: 12 }}>
-              <input type="text" placeholder="Name they entered" value={check.name} onChange={(e) => setCheck({ ...check, name: e.target.value })} aria-label="Name" />
-              <input type="date" value={check.date} onChange={(e) => setCheck({ ...check, date: e.target.value })} aria-label="Date" />
-            </div>
-            <div className="copy-field" style={{ marginTop: 10 }}>
-              <input type="text" placeholder="Code" value={check.code} onChange={(e) => setCheck({ ...check, code: e.target.value })} aria-label="Code" />
-            </div>
-            {check.code && <p role="status" style={{ marginTop: 8 }}>{codeOk ? "✓ Code matches. Add it to your briefing log." : "Code doesn't match yet. Check the name spelling and date."}</p>}
-          </details>
-        )}
-      </section>
-
-      <div className="pack">
-        {sections.map((s) => (
-          <section className="sheet" key={s.id} id={s.id}>
-            {!unlocked && <div className="watermark" aria-hidden="true">DRAFT</div>}
-            <span className="part">{s.part}</span>
-            <h2>{s.title}</h2>
-            {s.intro && <p className="intro">{s.intro}</p>}
-            {s.blocks.map((b, i) => (
-              <BlockView key={i} b={b} />
-            ))}
-          </section>
-        ))}
-        {unlocked && qr && (
-          <section className="sheet" id="poster" style={{ textAlign: "center" }}>
-            <span className="part">Part L</span>
-            <h2 style={{ fontSize: 40 }}>Running an event here?</h2>
-            <p style={{ fontSize: 22 }}>Scan to read the 2-minute safety briefing for {v.venueName || "this venue"}.</p>
-            <img src={qr} alt="QR code for the briefing page" style={{ width: 320, height: 320 }} />
-            <p style={{ fontSize: 18 }}>In an emergency: Run, Hide, Tell. Call 999 when it is safe.</p>
-          </section>
-        )}
+        </aside>
       </div>
     </main>
   );
