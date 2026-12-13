@@ -1,0 +1,224 @@
+"use client";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { Venue, emptyVenue, loadVenue, sampleVenue, saveVenue, venueTypeLabel } from "@/lib/venue";
+
+type Field = {
+  key: keyof Venue;
+  label: string;
+  hint?: string;
+  long?: boolean;
+  type?: "text" | "date" | "select";
+};
+
+const steps: { title: string; intro: string; fields: Field[] }[] = [
+  {
+    title: "Your venue",
+    intro: "The basics. These appear on the cover of your pack.",
+    fields: [
+      { key: "venueName", label: "Venue name" },
+      { key: "venueType", label: "Type of venue", type: "select" },
+      { key: "organisation", label: "Organisation that runs it", hint: "For example, the village hall management committee or parochial church council." },
+      { key: "address", label: "Address" },
+      { key: "responsiblePerson", label: "Who is in control of the venue?", hint: "This is the 'responsible person' who notifies the SIA. Usually the committee or trustees, acting through a named officer." },
+    ],
+  },
+  {
+    title: "Your numbers",
+    intro: "The duty applies at 200 to 799 people at once. Use your busiest realistic events and keep a note of how you worked it out.",
+    fields: [
+      { key: "safeOccupancy", label: "Safe occupancy figure, if you have one", hint: "From your fire risk assessment. This alone does not decide your tier." },
+      { key: "busiestEvents", label: "Your busiest events", hint: "For example, Christmas fair, weddings, Sunday services at Easter." },
+      { key: "peakAttendance", label: "Most people reasonably expected at once", hint: "Include staff, volunteers and performers." },
+      { key: "capacityMethod", label: "How you worked that out", long: true, hint: "Ticket sales, door counts, head counts, booking forms. The regulator can ask." },
+      { key: "regularBookings", label: "How often do you reach 200 or more?" },
+    ],
+  },
+  {
+    title: "Exits and safe places",
+    intro: "Where people go to get out, and where they go to shelter inside.",
+    fields: [
+      { key: "floors", label: "Floors", hint: "For example, single storey, or ground floor and gallery." },
+      { key: "exits", label: "Every exit and where it leads", long: true },
+      { key: "assemblyPoints", label: "Assembly points", long: true, hint: "Give a primary and a secondary point, well away from the building." },
+      { key: "saferAreas", label: "Safer areas inside", long: true, hint: "Rooms away from windows, glass doors and outside walls, ideally with a door that closes or locks." },
+    ],
+  },
+  {
+    title: "Lockdown",
+    intro: "How you would stop people getting in, using what you already have. No new equipment is required.",
+    fields: [
+      { key: "lockableDoors", label: "Which doors can be secured, and how?", long: true, hint: "Never lock fire exits in a way that stops escape." },
+      { key: "keyHolders", label: "Where are keys or codes kept?" },
+      { key: "shutoffs", label: "How to turn off music and lights", long: true },
+    ],
+  },
+  {
+    title: "Raising the alarm",
+    intro: "How you get everyone's attention quickly, and who people should call.",
+    fields: [
+      { key: "alertMethod", label: "How you raise the alarm", long: true, hint: "Voice, hand bell, whistle, microphone, group message." },
+      { key: "codeWords", label: "Discreet phrase for volunteers (optional)", hint: "A phrase that warns volunteers without alarming everyone." },
+      { key: "neighbours", label: "Neighbouring premises to warn" },
+    ],
+  },
+  {
+    title: "Hirers and review",
+    intro: "How hirers find out about your procedures, and when you will check them again.",
+    fields: [
+      { key: "hirersBriefed", label: "How do hirers get the briefing?", long: true, hint: "For example, with the booking confirmation, before the key code is released." },
+      { key: "lastReview", label: "Date of this version", type: "date" },
+    ],
+  },
+];
+
+export default function Builder() {
+  const router = useRouter();
+  const [v, setV] = useState<Venue>(emptyVenue);
+  const [step, setStep] = useState(0);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const sample = new URLSearchParams(window.location.search).get("sample");
+    const stored = loadVenue();
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setV(sample ? sampleVenue : stored ?? emptyVenue);
+    setReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (ready) saveVenue(v);
+  }, [v, ready]);
+
+  const set = (k: keyof Venue, val: unknown) => setV((x) => ({ ...x, [k]: val }));
+  const s = steps[step];
+  const isContactsStep = s.title === "Raising the alarm";
+  const isHirerStep = s.title === "Hirers and review";
+  const filled = (i: number) => steps[i].fields.some((f) => String(v[f.key] ?? "").trim() !== "");
+
+  return (
+    <div className="wrap builder">
+      <nav className="stepnav" aria-label="Sections">
+        {steps.map((st, i) => (
+          <button
+            key={st.title}
+            type="button"
+            aria-current={i === step ? "step" : undefined}
+            className={filled(i) ? "done" : ""}
+            onClick={() => setStep(i)}
+          >
+            {i + 1}. {st.title}
+          </button>
+        ))}
+        <button type="button" onClick={() => router.push("/pack")}>
+          View your pack →
+        </button>
+      </nav>
+
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (step < steps.length - 1) setStep(step + 1);
+          else router.push("/pack");
+        }}
+      >
+        <p className="small">
+          Section {step + 1} of {steps.length}. Saved automatically in this browser.
+        </p>
+        <h1 style={{ fontSize: 36 }}>{s.title}</h1>
+        <p>{s.intro}</p>
+        {s.fields.map((f) => (
+          <div className="field" key={f.key}>
+            <label htmlFor={f.key}>
+              {f.label}
+              {f.hint && <span className="hint">{f.hint}</span>}
+            </label>
+            {f.type === "select" ? (
+              <select id={f.key} value={v.venueType} onChange={(e) => set("venueType", e.target.value)}>
+                {Object.entries(venueTypeLabel).map(([k, l]) => (
+                  <option key={k} value={k}>
+                    {l}
+                  </option>
+                ))}
+              </select>
+            ) : f.long ? (
+              <textarea id={f.key} value={String(v[f.key] ?? "")} onChange={(e) => set(f.key, e.target.value)} />
+            ) : (
+              <input
+                id={f.key}
+                type={f.type === "date" ? "date" : "text"}
+                value={String(v[f.key] ?? "")}
+                onChange={(e) => set(f.key, e.target.value)}
+              />
+            )}
+          </div>
+        ))}
+
+        {isContactsStep && (
+          <div className="field">
+            <label>Emergency contacts for the venue</label>
+            {v.contacts.map((c, i) => (
+              <div className="contact-row" key={i}>
+                {(["role", "name", "phone"] as const).map((k) => (
+                  <input
+                    key={k}
+                    type={k === "phone" ? "tel" : "text"}
+                    aria-label={`Contact ${i + 1} ${k}`}
+                    placeholder={k === "role" ? "Role" : k === "name" ? "Name" : "Phone"}
+                    value={c[k]}
+                    onChange={(e) =>
+                      set(
+                        "contacts",
+                        v.contacts.map((x, j) => (j === i ? { ...x, [k]: e.target.value } : x)),
+                      )
+                    }
+                  />
+                ))}
+              </div>
+            ))}
+            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+              <button type="button" className="btn alt" onClick={() => set("contacts", [...v.contacts, { role: "", name: "", phone: "" }])}>
+                Add a contact
+              </button>
+              {v.contacts.length > 1 && (
+                <button type="button" className="btn alt" onClick={() => set("contacts", v.contacts.slice(0, -1))}>
+                  Remove last
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+
+        {isHirerStep && (
+          <div className="field">
+            <label style={{ display: "flex", gap: 10, alignItems: "center" }}>
+              <input
+                type="checkbox"
+                style={{ width: 20, height: 20 }}
+                checked={v.hireAgreementClause}
+                onChange={(e) => set("hireAgreementClause", e.target.checked)}
+              />
+              Include a suggested clause for our hire agreement
+            </label>
+          </div>
+        )}
+
+        <div className="builder-actions">
+          <button type="button" className="btn alt" disabled={step === 0} onClick={() => setStep(step - 1)}>
+            Back
+          </button>
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+            {step === 0 && (
+              <button type="button" className="btn alt" onClick={() => setV(sampleVenue)}>
+                Fill with sample answers
+              </button>
+            )}
+            <button type="submit" className="btn">
+              {step < steps.length - 1 ? "Next section" : "See my pack"}
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  );
+}
