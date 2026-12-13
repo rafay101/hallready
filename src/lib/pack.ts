@@ -8,7 +8,9 @@ export type Block =
   | { kind: "ul"; items: string[] }
   | { kind: "ol"; items: string[] }
   | { kind: "table"; head: string[]; rows: string[][]; blankRows?: number }
-  | { kind: "note"; text: string };
+  | { kind: "note"; text: string }
+  | { kind: "cards"; cards: { title: string; tag: string; lines: string[] }[] }
+  | { kind: "plan"; legend: string[] };
 
 export type Section = { id: string; part: string; title: string; intro?: string; blocks: Block[] };
 
@@ -294,6 +296,51 @@ export function buildPack(v: Venue): Section[] {
         },
         { kind: "table", head: ["Date reviewed", "Reviewed by", "Changes made"], rows: [], blankRows: 4 },
       ],
+    },
+    {
+      id: "cards",
+      part: "Part L",
+      title: "Volunteer briefing cards",
+      intro: "Print this page, cut out the four cards and keep them by the door, at the bar or in the stewards' folder.",
+      blocks: [
+        {
+          kind: "cards",
+          cards: [
+            { tag: "Danger inside", title: "EVACUATE", lines: [`Exits: ${exits}.`, `Go to: ${assembly}.`, "Keep moving if it isn't safe there. Don't go back in."] },
+            { tag: "Danger outside", title: "INVACUATE", lines: ["Bring people in from outside.", `Move to: ${safer}.`, "Keep away from windows and glass doors."] },
+            { tag: "Attacker nearby", title: "LOCK DOWN", lines: [`Secure: ${locks}.`, `Keys: ${keys}.`, "Hide, stay quiet, music and lights off, phones on silent."] },
+            { tag: "Every time", title: "RAISE THE ALARM", lines: [`${alert}.`, "Call 999 when it is safe.", ...contactRows.slice(0, 2).map((r) => `${r[0]}: ${r[1]} ${r[2]}`)] },
+          ],
+        },
+      ],
+    },
+    {
+      id: "script",
+      part: "Part M",
+      title: "10-minute briefing script",
+      intro: "Read this out to volunteers, stewards or a hirer's helpers before a big event or at the start of the season. Then walk the route together if you can.",
+      blocks: [
+        {
+          kind: "ol",
+          items: [
+            `“Thanks for helping today. Two minutes on safety, because ${name} now has procedures for a terrorist attack, alongside our fire plan.”`,
+            `“If the danger is inside, we evacuate. The exits are: ${exits}. We meet at ${assembly}. If that isn't safe, keep going.”`,
+            `“If the danger is outside, we invacuate. Bring people in, away from glass, into ${safer}.”`,
+            `“If an attacker is nearby, we lock down. ${locks}. Keys are ${keys}. Then hide, keep quiet and turn music and lights off.”`,
+            `“To raise the alarm: ${alert}. Anyone can call 999 once they are safe.”`,
+            ...(v.codeWords.trim() ? [`“If you hear '${v.codeWords.trim().replace(/^"|"$/g, "")}', that means something is wrong. Find the person in charge.”`] : []),
+            `“Today the person in charge is ______. If you see something that worries you, tell them straight away.”`,
+            "Questions? Then walk the exits and the safer room together, and record the briefing in the log (Part J).",
+          ],
+        },
+      ],
+    },
+    {
+      id: "plan",
+      part: "Part N",
+      title: "Floor plan",
+      intro: "Sketch your building in the box, or stick a printed plan over it. Mark the symbols below. Keep a copy by the main door and with this pack.",
+      blocks: [{ kind: "plan", legend: ["Exits", "Assembly points (outside)", "Safer areas", "Doors that lock", "Key safe", "Alarm, bell or PA", "Light and music switches", "First aid kit"] }],
     },
   ];
 }

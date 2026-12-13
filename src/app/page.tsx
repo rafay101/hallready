@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import ScopeCheck from "@/components/ScopeCheck";
+import SignUp from "@/components/SignUp";
 import { Arrow, Calendar, Check, Doc, Evacuate, Invacuate, Lock, Megaphone, People, QrIcon, Shield } from "@/components/icons";
 
 const faqs: [string, string][] = [
@@ -91,7 +92,9 @@ const contents: [string, string, string][] = [
   ["Part I", "One-page briefing", "For the noticeboard and every hirer."],
   ["Part J", "Briefing log", "Who you briefed, how and when."],
   ["Part K", "Annual review checklist", "Eight questions to ask once a year."],
-  ["Part L", "QR poster", "Hirers scan it to read the briefing on their phone."],
+  ["Part L–N", "Briefing cards, script and floor plan", "Cut-out cards for volunteers, a 10-minute talk and a plan template."],
+  ["Part O", "QR poster", "Hirers scan it to read the briefing on their phone."],
+  ["Word", "Editable copy", "Download the whole pack as a Word document to tweak."],
 ];
 
 export default function Home() {
@@ -102,7 +105,7 @@ export default function Home() {
         <div className="wrap">
           <div>
             <span className="pill">
-              <span className="dot" /> Duties expected to start spring 2027
+              <span className="dot" /> Duties expected spring 2027: about three committee meetings away
             </span>
             <h1>
               Martyn&apos;s Law, <em>sorted</em> for halls and churches.
@@ -313,7 +316,7 @@ export default function Home() {
               <div className="body">
                 <span className="n">Step 02</span>
                 <h3>Get your complete pack</h3>
-                <p>Thirteen tidy pages: your procedures, capacity evidence, roles, hire clause, logs and review checklist. Print or save as PDF.</p>
+                <p>Sixteen tidy pages: your procedures, capacity evidence, roles, hire clause, logs and review checklist. Print or save as PDF.</p>
               </div>
             </div>
             <div className="step">
@@ -410,9 +413,9 @@ export default function Home() {
                 ].map(([k, a, b, c]) => (
                   <tr key={k}>
                     <th scope="row">{k}</th>
-                    <td className={a === "No" ? "no" : ""}>{a}</td>
-                    <td className={b === "Rarely" || b === "Extra cost" ? "no" : ""}>{b}</td>
-                    <td className="us">{c}</td>
+                    <td data-label="Blank template" className={a === "No" ? "no" : ""}>{a}</td>
+                    <td data-label="Consultant" className={b === "Rarely" || b === "Extra cost" ? "no" : ""}>{b}</td>
+                    <td data-label="HallReady" className="us">{c}</td>
                   </tr>
                 ))}
               </tbody>
@@ -483,8 +486,9 @@ export default function Home() {
         <div className="wrap">
           <div className="cta-band">
             <div>
-              <h2>Be ready before spring 2027.</h2>
-              <p className="lead">Start free now. Your answers save as you go, so you can finish it at the next committee meeting.</p>
+              <h2>Most committees have two or three meetings left before spring 2027.</h2>
+              <p className="lead">Start free now and bring a finished draft to the next one. Your answers save as you go.</p>
+              <SignUp source="home-cta" title="Not ready yet? Get one reminder before the deadline" />
             </div>
             <div className="inline">
               <Link href="/build" className="btn accent lg">

@@ -15,8 +15,17 @@ export const metadata: Metadata = {
     description: "Your four procedures, a hirer briefing link and the record that shows you did it. Build free in under an hour.",
     type: "website",
     locale: "en_GB",
+    siteName: "HallReady",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "HallReady: Martyn's Law, sorted for village halls and churches",
+    description: "Your four procedures, a hirer briefing link and the record that shows you did it.",
+  },
+  alternates: { canonical: "/" },
 };
+
+export const viewport = { themeColor: "#faf8f5" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -68,6 +77,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <h4>Learn</h4>
                 <ul>
                   <li><Link href="/martyns-law">Martyn&apos;s Law explained</Link></li>
+                  <li><Link href="/martyns-law/village-halls">For village halls</Link></li>
+                  <li><Link href="/martyns-law/churches">For churches</Link></li>
+                  <li><Link href="/martyns-law/sports-clubs">For sports clubs</Link></li>
+                  <li><Link href="/martyns-law/pubs">For pubs and venues</Link></li>
                   <li><Link href="/#faq">Questions</Link></li>
                   <li><Link href="/terms">Terms</Link></li>
                   <li><Link href="/privacy">Privacy</Link></li>

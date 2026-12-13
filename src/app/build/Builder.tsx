@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Venue, emptyVenue, loadVenue, sampleVenue, saveVenue, venueTypeLabel } from "@/lib/venue";
+import { Venue, emptyVenue, loadVenue, saveVenue, venueTypeLabel } from "@/lib/venue";
 import { Arrow, Check, Info } from "@/components/icons";
+import { isSampleKey, sampleLabels, samples, SampleKey } from "@/lib/samples";
 
 type Field = {
   key: keyof Venue;
@@ -89,7 +90,7 @@ export default function Builder() {
     const sample = new URLSearchParams(window.location.search).get("sample");
     const stored = loadVenue();
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setV(sample ? sampleVenue : stored ?? emptyVenue);
+    setV(sample ? samples[isSampleKey(sample) ? sample : "hall"] : stored ?? emptyVenue);
     setReady(true);
   }, []);
 
@@ -153,6 +154,18 @@ export default function Builder() {
           <Info size={20} />
           <span>{s.tip}</span>
         </div>
+        {step === 0 && (
+          <div className="samplepick">
+            <span className="small">Want to see how it works first? Load a worked example:</span>
+            <div className="inline" style={{ gap: 8 }}>
+              {(Object.keys(sampleLabels) as SampleKey[]).map((k) => (
+                <button key={k} type="button" className="btn alt sm" onClick={() => setV(samples[k])}>
+                  {sampleLabels[k]}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
         {s.fields.map((f) => (
           <div className="field" key={f.key}>
             <label htmlFor={f.key}>
@@ -235,11 +248,6 @@ export default function Builder() {
             Back
           </button>
           <div className="inline">
-            {step === 0 && (
-              <button type="button" className="btn alt" onClick={() => setV(sampleVenue)}>
-                Fill with sample answers
-              </button>
-            )}
             <button type="submit" className="btn">
               {step < steps.length - 1 ? "Next section" : "See my pack"} <Arrow size={16} className="arrow" />
             </button>

@@ -7,7 +7,7 @@ export type Venue = {
   venueName: string;
   organisation: string;
   address: string;
-  venueType: "village-hall" | "church" | "community-centre" | "sports-club" | "theatre" | "other";
+  venueType: "village-hall" | "church" | "community-centre" | "sports-club" | "pub" | "theatre" | "other";
   responsiblePerson: string; // the person or body in control, e.g. "the hall management committee"
   // Capacity evidence
   safeOccupancy: string; // fire risk assessment figure, if known
@@ -131,6 +131,7 @@ export const venueTypeLabel: Record<Venue["venueType"], string> = {
   church: "Church or place of worship",
   "community-centre": "Community centre",
   "sports-club": "Sports or social club",
+  pub: "Pub, bar or music venue",
   theatre: "Small theatre or arts venue",
   other: "Other venue",
 };

@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import SignUp from "./SignUp";
 import Link from "next/link";
 import { checkScope, ScopeInput } from "@/lib/scope";
 import { Arrow } from "./icons";
@@ -14,6 +15,7 @@ export default function ScopeCheck() {
   };
 
   return (
+    <>
     <form
       className="panel"
       onSubmit={(e) => {
@@ -84,5 +86,7 @@ export default function ScopeCheck() {
         </div>
       )}
     </form>
+    {shown && <SignUp source="scope-check" tier={r.tier} title={r.tier === "standard" ? "Get your deadline reminder" : undefined} />}
+    </>
   );
 }

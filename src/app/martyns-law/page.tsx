@@ -19,6 +19,7 @@ const toc: [string, string][] = [
   ["when", "When it starts"],
   ["enforcement", "Enforcement and penalties"],
   ["steps", "A 6-step plan for your committee"],
+  ["by-venue", "Guides by venue type"],
   ["sources", "Official sources"],
 ];
 
@@ -221,6 +222,14 @@ export default function Guide() {
               Start your pack <Arrow className="arrow" />
             </Link>
           </div>
+
+          <h2 id="by-venue">Guides by venue type</h2>
+          <ul>
+            <li><Link href="/martyns-law/village-halls">Martyn&apos;s Law for village halls</Link></li>
+            <li><Link href="/martyns-law/churches">Martyn&apos;s Law for churches and places of worship</Link></li>
+            <li><Link href="/martyns-law/sports-clubs">Martyn&apos;s Law for sports clubs</Link></li>
+            <li><Link href="/martyns-law/pubs">Martyn&apos;s Law for pubs and small venues</Link></li>
+          </ul>
 
           <h2 id="sources">Official sources</h2>
           <ul className="sources">

@@ -1,0 +1,14 @@
+import type { MetadataRoute } from "next";
+import { guides } from "@/lib/guides";
+
+const base = "https://hallready.vercel.app";
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    { url: base, changeFrequency: "weekly", priority: 1 },
+    { url: `${base}/martyns-law`, changeFrequency: "weekly", priority: 0.9 },
+    ...guides.map((g) => ({ url: `${base}/martyns-law/${g.slug}`, changeFrequency: "monthly" as const, priority: 0.8 })),
+    { url: `${base}/build`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${base}/privacy`, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${base}/terms`, changeFrequency: "yearly", priority: 0.2 },
+  ];
+}
