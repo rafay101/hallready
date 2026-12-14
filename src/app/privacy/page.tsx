@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = { title: "Privacy policy · HallReady", description: "What HallReady collects, why, who processes it, how long we keep it and your rights." };
 
 const subprocessors: [string, string, string, string][] = [
-  ["Vercel Inc.", "Website hosting and private storage of email sign-ups", "Storage in London (UK); requests may be served from the US and elsewhere", "UK IDTA / EU SCCs"],
+  ["Vercel Inc.", "Website hosting, cookie-free visitor statistics and private storage of email sign-ups", "Storage in London (UK); requests may be served from the US and elsewhere", "UK IDTA / EU SCCs"],
   ["Stripe Payments Europe Ltd and Stripe Inc.", "Taking payments, subscriptions, receipts and cancellations", "EU, UK, US", "UK IDTA / EU SCCs, Data Privacy Framework"],
   ["Buttondown (only once switched on)", "Sending the newsletter and handling unsubscribes", "US", "UK IDTA / EU SCCs"],
   ["GitHub Inc.", "Hosts our source code. No customer data is stored there", "US", "Not applicable"],
@@ -76,6 +76,12 @@ export default function Privacy() {
               <td data-label="Kept">Up to 6 years after the last payment, for tax records</td>
             </tr>
             <tr>
+              <th scope="row">Page view counts (page, referring site, country, device type)</th>
+              <td data-label="Why">To see which pages help people. Counted without cookies and without storing your IP address.</td>
+              <td data-label="Basis">Legitimate interests</td>
+              <td data-label="Kept">Aggregated; Vercel keeps raw events for a limited period</td>
+            </tr>
+            <tr>
               <th scope="row">Server logs (IP address, browser, page requested)</th>
               <td data-label="Why">To keep the site running and secure.</td>
               <td data-label="Basis">Legitimate interests</td>
@@ -87,9 +93,10 @@ export default function Privacy() {
 
       <h2>Cookies and tracking</h2>
       <p>
-        We don&apos;t use advertising, analytics or tracking cookies, and no trackers load on this site. We use your browser&apos;s local storage only to save
-        your answers and whether you have unlocked your pack, which is strictly necessary for the service you asked for. That is why there is no cookie
-        banner. If we ever add analytics, we will ask first and give you a clear way to say no.
+        We don&apos;t use advertising or tracking cookies, and we don&apos;t follow you across other sites. To see which pages are useful, we use Vercel
+        Web Analytics, which counts page views without cookies and without storing your IP address or building a profile of you. We use your
+        browser&apos;s local storage only to save your answers and whether you have unlocked your pack, which is strictly necessary for the service you
+        asked for. That is why there is no cookie banner. If we ever add anything that needs consent, we will ask first and give you a clear way to say no.
       </p>
 
       <h2>AI and your data</h2>

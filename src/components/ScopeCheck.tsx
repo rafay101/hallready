@@ -86,7 +86,7 @@ export default function ScopeCheck() {
         </div>
       )}
     </form>
-    {shown && <SignUp source="scope-check" tier={r.tier} title={r.tier === "standard" ? "Get your deadline reminder" : undefined} />}
+    {shown && <SignUp source="scope-check" tier={r.tier} title={r.tier === "standard" ? "You need procedures. Get the free one-page checklist" : undefined} />}
     </>
   );
 }

@@ -28,21 +28,25 @@ export default function SignUp({ source, venueType = "", tier = "", title, text 
   if (state === "done")
     return (
       <div className="signup done" role="status">
-        <b>You&apos;re on the list.</b> We&apos;ll email you when the guidance changes and before the deadline. Nothing else.
+        <b>You&apos;re on the list.</b> Here&apos;s your checklist:{" "}
+        <a href="/martyns-law-checklist.pdf" download>
+          download the one-page Martyn&apos;s Law checklist (PDF)
+        </a>
+        . We&apos;ll also email you when the guidance changes and before the deadline. Nothing else.
       </div>
     );
 
   return (
     <form className="signup" onSubmit={submit}>
-      <b className="signup-title">{title ?? "Get a reminder before the deadline"}</b>
-      <p>{text ?? "One short email when the official guidance or start date changes. Free, and every email has an unsubscribe link."}</p>
+      <b className="signup-title">{title ?? "Get the free one-page Martyn's Law checklist"}</b>
+      <p>{text ?? "Everything a committee needs to tick off, on one printable page. We'll also send one short email when the guidance or start date changes. Every email has an unsubscribe link."}</p>
       <div className="signup-row">
         <label htmlFor={`em-${source}`} className="sr-only">
           Email address
         </label>
         <input id={`em-${source}`} type="email" required autoComplete="email" placeholder="you@yourhall.org.uk" value={email} onChange={(e) => setEmail(e.target.value)} />
         <button className="btn" type="submit" disabled={state === "sending"}>
-          {state === "sending" ? "Adding…" : "Remind me"}
+          {state === "sending" ? "Sending…" : "Get the checklist"}
         </button>
       </div>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />

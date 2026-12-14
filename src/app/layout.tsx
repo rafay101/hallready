@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GeistSans } from "geist/font/sans";
@@ -74,6 +75,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   <li><Link href="/build">Build your pack</Link></li>
                   <li><Link href="/build?sample=1">See a sample</Link></li>
                   <li><Link href="/#pricing">Pricing</Link></li>
+                  <li><Link href="/sample-pack.pdf">Sample pack (PDF)</Link></li>
+                  <li><Link href="/about">About us</Link></li>
                 </ul>
               </div>
               <div>
@@ -104,6 +107,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </p>
           </div>
         </footer>
+        <Analytics />
       </body>
     </html>
   );

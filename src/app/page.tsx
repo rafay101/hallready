@@ -376,6 +376,11 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+            <p style={{ marginTop: 20 }}>
+              <a href="/sample-pack.pdf" className="btn alt" download>
+                Download a sample pack (PDF)
+              </a>
+            </p>
           </div>
           <div className="browser" style={{ position: "sticky", top: 100 }}>
             <div className="bar">
@@ -511,7 +516,7 @@ export default function Home() {
             <div>
               <h2>Most committees have two or three meetings left before spring 2027.</h2>
               <p className="lead">Start free now and bring a finished draft to the next one. Your answers save as you go.</p>
-              <SignUp source="home-cta" title="Not ready yet? Get one reminder before the deadline" />
+              <SignUp source="home-cta" title="Not ready yet? Take the free one-page checklist to your next meeting" />
             </div>
             <div className="inline">
               <Link href="/build" className="btn accent lg">

@@ -537,3 +537,22 @@ blockquote, .prose blockquote { hanging-punctuation: first; }
 .venuecard span { color: var(--muted); font-size: 15px; line-height: 1.45; }
 .venuecard .arrow { position: absolute; right: 20px; top: 24px; color: var(--accent); }
 .venuecard:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 10px 24px -12px rgba(200, 70, 20, .28); }
+/* One-page checklist (printed to public/martyns-law-checklist.pdf) */
+.checklist-sheet { max-width: 900px; margin: 0 auto; padding: 40px 32px; }
+.checklist-sheet header { display: flex; justify-content: space-between; gap: 24px; border-bottom: 2px solid var(--ink); padding-bottom: 16px; margin-bottom: 20px; }
+.checklist-sheet h1 { font-size: 34px; margin-bottom: 6px; }
+.checklist-sheet header p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.checklist-sheet .mark { font-size: 18px; color: var(--accent); white-space: nowrap; }
+.cl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; }
+.cl-grid h2 { font-size: 17px; letter-spacing: -0.01em; margin: 0 0 8px; }
+.cl-grid ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.cl-grid li { display: flex; gap: 10px; font-size: 14px; line-height: 1.4; }
+.cl-grid .box { flex: none; width: 15px; height: 15px; border: 1.5px solid var(--ink); border-radius: 3px; margin-top: 2px; }
+.cl-note { background: var(--accent-soft); border-radius: 12px; padding: 14px 16px; }
+.cl-note p { font-size: 14px; margin-bottom: 8px; }
+.checklist-sheet footer { margin-top: 18px; font-size: 12px; color: var(--muted); }
+.founders { display: grid; gap: 16px; margin: 16px 0 8px; }
+.founder { display: flex; gap: 18px; align-items: flex-start; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.founder img { border-radius: 50%; flex: none; object-fit: cover; }
+.founder b { display: block; font-size: 17px; }
+.founder p { margin: 6px 0 0; font-size: 15.5px; }
