@@ -127,6 +127,7 @@ export default function PackView() {
   const [copied, setCopied] = useState(false);
   const [check, setCheck] = useState({ name: "", date: "", code: "" });
   const [ready, setReady] = useState(false);
+  const [agreed, setAgreed] = useState(false);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -141,6 +142,9 @@ export default function PackView() {
         .then((j) => {
           if (j.paid) {
             setUnlocked();
+            try {
+              localStorage.setItem("hallready.session.v1", sid);
+            } catch {}
             setU(true);
             setStatus("Payment received. Your pack is unlocked. Thank you!");
             window.history.replaceState(null, "", "/pack");
@@ -160,9 +164,13 @@ export default function PackView() {
   }, [v]);
 
   async function buy() {
+    if (!agreed) {
+      setStatus("Please tick the box to accept the terms first.");
+      return;
+    }
     setStatus("Opening secure checkout…");
     try {
-      const r = await fetch("/api/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ venue: v.venueName }) });
+      const r = await fetch("/api/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ venue: v.venueName, accepted: agreed }) });
       const j = await r.json();
       if (j.url) window.location.href = j.url;
       else setStatus(j.error || "Checkout isn't available yet.");
@@ -257,12 +265,25 @@ export default function PackView() {
               <h3>Unlock this venue</h3>
               <div className="price-mini">£49<span style={{ fontSize: 16, color: "#b6bac4", fontWeight: 400, letterSpacing: 0 }}> / year</span></div>
               <p>Remove the DRAFT watermark and get your hirer briefing link, QR poster, code checker and review reminder.</p>
-              <button className="btn accent" style={{ width: "100%" }} onClick={buy}>
+              <label className="check small terms-tick">
+                <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
+                <span>
+                  I accept the <Link href="/terms">terms</Link> and <Link href="/privacy">privacy policy</Link>.
+                </span>
+              </label>
+              <button className="btn accent" style={{ width: "100%" }} onClick={buy} disabled={!agreed} aria-disabled={!agreed}>
                 Unlock for £49 <Arrow size={16} className="arrow" />
               </button>
+              <p className="renew-note">
+                Renews automatically at £49 a year until you cancel. We email you 7 days before. Cancel online any time on{" "}
+                <Link href="/account">Manage plan</Link>. 14-day refund.
+              </p>
             </div>
           ) : (
             <div className="sidecard">
+              <p className="renew-note" style={{ marginTop: 0 }}>
+                <Link href="/account">Manage or cancel your plan</Link>
+              </p>
               <span className="eyebrow">Share with hirers</span>
               <h3>Briefing link</h3>
               <p>Send it with every booking, or print the QR poster (Part O) for the door.</p>

@@ -515,3 +515,25 @@ blockquote, .prose blockquote { hanging-punctuation: first; }
 .procs-mini .icon { background: var(--accent-soft); color: var(--accent); margin-bottom: 14px; width: 44px; height: 44px; }
 .procs-mini h4 { margin-bottom: 6px; }
 .cta-band .signup .btn { background: #fff; color: var(--ink); border-color: #fff; }
+.terms-tick { margin: 4px 0 14px; color: #d2cac1 !important; font-size: 14px; }
+.terms-tick a, .sidecard.dark .renew-note a { color: #fff; }
+.renew-note { font-size: 13.5px; line-height: 1.45; color: var(--muted); margin: 12px 0 0; }
+.sidecard.dark .renew-note { color: #bfb6ac; }
+.btn[disabled] { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
+.legal-table { min-width: 640px; font-size: 14.5px; }
+.legal-table tbody th { font-weight: 600; color: var(--ink); width: 26%; }
+.legalpage h2 { margin-top: 40px; font-size: 26px; }
+.datatools { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+.datatools b { font-size: 14px; }
+.datatools .small { margin: 4px 0 10px; }
+.datatools .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.datatools .btn.sm { min-height: 36px; padding: 0 14px; font-size: 14px; }
+.btn.danger { color: var(--danger); }
+.btn.danger-solid { background: var(--danger); border-color: var(--danger); color: #fff; }
+.confirm-del { font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.venuegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.venuecard { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 22px 48px 22px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; text-decoration: none; transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease; }
+.venuecard b { font-size: 17px; letter-spacing: -0.01em; line-height: 1.3; }
+.venuecard span { color: var(--muted); font-size: 15px; line-height: 1.45; }
+.venuecard .arrow { position: absolute; right: 20px; top: 24px; color: var(--accent); }
+.venuecard:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 10px 24px -12px rgba(200, 70, 20, .28); }

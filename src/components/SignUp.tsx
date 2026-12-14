@@ -35,7 +35,7 @@ export default function SignUp({ source, venueType = "", tier = "", title, text 
   return (
     <form className="signup" onSubmit={submit}>
       <b className="signup-title">{title ?? "Get a reminder before the deadline"}</b>
-      <p>{text ?? "One short email when the official guidance or start date changes. Free, and you can unsubscribe anytime."}</p>
+      <p>{text ?? "One short email when the official guidance or start date changes. Free, and every email has an unsubscribe link."}</p>
       <div className="signup-row">
         <label htmlFor={`em-${source}`} className="sr-only">
           Email address

@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import ScopeCheck from "@/components/ScopeCheck";
 import SignUp from "@/components/SignUp";
+import { guides } from "@/lib/guides";
 import { Arrow, Calendar, Check, Doc, Evacuate, Invacuate, Lock, Megaphone, People, QrIcon, Shield } from "@/components/icons";
 
 const faqs: [string, string][] = [
@@ -15,7 +16,7 @@ const faqs: [string, string][] = [
   ],
   [
     "Who is responsible when a hirer is running the event?",
-    "The person or body in control of the premises, usually the management committee, trustees or parochial church council. But the hirer is the one in the room, so they need to know what to do. That is why HallReady gives every hirer a two-minute briefing and a confirmation code for your log.",
+    "The person or body in control of the premises: usually the management committee, trustees, parochial church council or the operating company. But the hirer is the one in the room, so they need to know what to do. That is why HallReady gives every hirer a two-minute briefing and a confirmation code for your log.",
   ],
   [
     "We're under 200 most weeks. Does it still apply?",
@@ -108,18 +109,18 @@ export default function Home() {
               <span className="dot" /> Duties expected spring 2027: about three committee meetings away
             </span>
             <h1>
-              Martyn&apos;s Law, <em>sorted</em> for halls and churches.
+              Martyn&apos;s Law, <em>sorted</em> for community venues.
             </h1>
             <p className="lead" style={{ maxWidth: 560 }}>
-              Write your four safety procedures in under an hour. Then brief every hirer and volunteer with one link or a
-              QR poster, and keep the record that shows you did.
+              For halls, churches, clubs, pubs and every venue that holds 200 or more. Write your four safety procedures in
+              under an hour, brief every hirer and volunteer with one link or QR poster, and keep the record that shows you did.
             </p>
             <div className="hero-actions">
               <Link href="/build" className="btn accent lg">
                 Start your pack free <Arrow className="arrow" />
               </Link>
               <Link href="/build?sample=1" className="btn alt lg">
-                See a sample hall
+                See a sample pack
               </Link>
             </div>
             <div className="hero-proof">
@@ -169,7 +170,7 @@ export default function Home() {
                 (Protection of Premises) Act 2025.
               </p>
               <p className="lead" style={{ marginBottom: 24 }}>
-                For a village hall or church, it is not about guards or scanners. It is about simple, written plans that
+                For a hall, church, clubhouse or small venue, it is not about guards or scanners. It is about simple, written plans that
                 the people running each event actually know.
               </p>
               <Link href="/martyns-law" className="btn alt" style={{ background: "transparent", color: "#fff", borderColor: "#3a3f4b" }}>
@@ -220,7 +221,7 @@ export default function Home() {
               <p>No new duties. Keep a note of how you counted.</p>
             </div>
             <div className="tier standard">
-              <span className="you">Most halls and churches</span>
+              <span className="you">Most community venues</span>
               <div className="name">Standard tier</div>
               <div className="range">200–799</div>
               <p>
@@ -271,11 +272,11 @@ export default function Home() {
       <section className="section">
         <div className="wrap split">
           <div>
-            <span className="eyebrow">Why halls are different</span>
+            <span className="eyebrow">Why community venues are different</span>
             <h2>The person in charge changes every night.</h2>
             <p className="lead">
-              In a shop or theatre, the same trained staff run every event. In a village hall or church, it is the toddler
-              group on Monday, yoga on Wednesday and a wedding party on Saturday.
+              In a big arena, the same trained staff run every event. In a hall, church, clubhouse or function room, it is the
+              toddler group on Monday, yoga on Wednesday and a wedding party on Saturday.
             </p>
             <p className="lead">
               Every one of those organisers needs to know where the exits are, which room is safest and how to raise the
@@ -288,6 +289,28 @@ export default function Home() {
             </div>
           </div>
           <WeekGraphic />
+        </div>
+      </section>
+
+      {/* Venue types */}
+      <section className="section" id="venues">
+        <div className="wrap">
+          <div className="section-head">
+            <span className="eyebrow">Who it&apos;s for</span>
+            <h2>Made for every kind of community venue.</h2>
+            <p className="lead">
+              If 200 or more people can be inside at once, the same four procedures apply. Pick your venue for a short guide and a ready-made example.
+            </p>
+          </div>
+          <div className="venuegrid">
+            {guides.map((g) => (
+              <Link key={g.slug} href={`/martyns-law/${g.slug}`} className="venuecard">
+                <b>{g.name}</b>
+                <span>{g.card}</span>
+                <Arrow size={16} className="arrow" />
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -434,7 +457,7 @@ export default function Home() {
               Build and preview your whole pack for free. Only pay when you are happy and want to share it with hirers.
             </p>
             <p className="lead">
-              Run several venues, or support halls across a county or diocese? Ask us about group pricing.
+              Run several venues, or support venues across a county, diocese or sports body? Ask us about group pricing.
             </p>
           </div>
           <div className="price-card">
@@ -442,7 +465,7 @@ export default function Home() {
             <div className="price">
               £49 <small>per year</small>
             </div>
-            <p className="muted" style={{ margin: 0 }}>About the cost of one hall booking.</p>
+            <p className="muted" style={{ margin: 0 }}>About the cost of one evening&apos;s hire.</p>
             <ul className="ticks">
               <li>Full procedures pack, no watermark</li>
               <li>Hirer and volunteer briefing link</li>
@@ -466,8 +489,8 @@ export default function Home() {
             <span className="eyebrow">Questions</span>
             <h2>Straight answers.</h2>
             <p className="lead">
-              Want the detail? Our <Link href="/martyns-law">plain-English guide</Link> walks through the whole law for
-              halls and churches.
+              Want the detail? Our <Link href="/martyns-law">plain-English guide</Link> walks through the whole law, and there is a short guide for{" "}
+              <Link href="/venues">every type of venue</Link>.
             </p>
           </div>
           <div className="faq">

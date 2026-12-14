@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Arrow, Evacuate, Invacuate, Lock, Megaphone } from "@/components/icons";
 
 export const metadata: Metadata = {
-  title: "Martyn's Law explained for village halls and churches · HallReady",
+  title: "Martyn's Law explained for community venues · HallReady",
   description:
     "A plain-English guide to the Terrorism (Protection of Premises) Act 2025 for village halls, churches and community venues: who is covered, what you must do, when it starts and how hirers fit in.",
 };
@@ -29,7 +29,7 @@ export default function Guide() {
       <section className="guide-hero">
         <div className="wrap">
           <span className="eyebrow">Plain-English guide · updated December 2026</span>
-          <h1 style={{ maxWidth: 900 }}>Martyn&apos;s Law, explained for halls and churches.</h1>
+          <h1 style={{ maxWidth: 900 }}>Martyn&apos;s Law, explained for community venues.</h1>
           <p className="lead" style={{ maxWidth: 720 }}>
             Everything a volunteer committee needs to know about the Terrorism (Protection of Premises) Act 2025, without
             the legal language. About a 10-minute read.
@@ -88,7 +88,7 @@ export default function Guide() {
             </div>
             <div>
               <b>200–799</b>
-              <span>Standard tier. Where most halls and churches sit.</span>
+              <span>Standard tier. Where most community venues sit.</span>
             </div>
             <div>
               <b>800+</b>
@@ -153,7 +153,7 @@ export default function Guide() {
 
           <h2 id="hirers">Hirers and shared buildings</h2>
           <p>
-            This is where halls and churches differ from most other venues. Many events are run by hirers, not by the
+            This is where community venues differ from big commercial ones. Many events are run by hirers, not by the
             committee. The committee stays responsible, but the hirer is the person in the room, so they need to know your
             procedures before their event.
           </p>
@@ -229,6 +229,7 @@ export default function Guide() {
             <li><Link href="/martyns-law/churches">Martyn&apos;s Law for churches and places of worship</Link></li>
             <li><Link href="/martyns-law/sports-clubs">Martyn&apos;s Law for sports clubs</Link></li>
             <li><Link href="/martyns-law/pubs">Martyn&apos;s Law for pubs and small venues</Link></li>
+            <li><Link href="/venues">All venue types</Link>, including mosques and temples, music venues, theatres, wedding venues, schools and more</li>
           </ul>
 
           <h2 id="sources">Official sources</h2>

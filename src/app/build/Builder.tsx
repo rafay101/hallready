@@ -98,6 +98,42 @@ export default function Builder() {
     if (ready) saveVenue(v);
   }, [v, ready]);
 
+  const [confirmDel, setConfirmDel] = useState(false);
+  const [dataMsg, setDataMsg] = useState("");
+
+  function exportData() {
+    const blob = new Blob([JSON.stringify({ app: "HallReady", exported: new Date().toISOString(), venue: v }, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "hallready-my-data.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+    setDataMsg("Downloaded. Keep it somewhere safe; you can load it back here on any device.");
+  }
+
+  function importData(file: File) {
+    file
+      .text()
+      .then((t) => {
+        const j = JSON.parse(t);
+        const venue = j.venue ?? j;
+        if (typeof venue !== "object" || !("venueName" in venue)) throw new Error();
+        setV({ ...emptyVenue, ...venue });
+        setDataMsg("Loaded your saved answers.");
+      })
+      .catch(() => setDataMsg("That file isn't a HallReady export."));
+  }
+
+  function deleteData() {
+    try {
+      ["hallready.venue.v1", "hallready.unlocked.v1", "hallready.session.v1"].forEach((k) => localStorage.removeItem(k));
+    } catch {}
+    setV(emptyVenue);
+    setStep(0);
+    setConfirmDel(false);
+    setDataMsg("Deleted from this browser. Nothing was stored on our servers.");
+  }
+
   const set = (k: keyof Venue, val: unknown) => setV((x) => ({ ...x, [k]: val }));
   const s = steps[step];
   const isContactsStep = s.title === "Raising the alarm";
@@ -133,6 +169,39 @@ export default function Builder() {
             View your pack <Arrow size={16} />
           </button>
         </nav>
+        <div className="datatools">
+          <b>Your data</b>
+          <p className="small">Your answers are stored only in this browser. Take a copy, move them to another device, or delete them.</p>
+          <div className="row">
+            <button type="button" className="btn alt sm" onClick={exportData}>
+              Download
+            </button>
+            <label className="btn alt sm">
+              Load file
+              <input type="file" accept="application/json,.json" className="sr-only" onChange={(e) => e.target.files?.[0] && importData(e.target.files[0])} />
+            </label>
+            {!confirmDel ? (
+              <button type="button" className="btn alt sm danger" onClick={() => setConfirmDel(true)}>
+                Delete
+              </button>
+            ) : (
+              <span className="confirm-del">
+                Delete everything?{" "}
+                <button type="button" className="btn sm danger-solid" onClick={deleteData}>
+                  Yes, delete
+                </button>{" "}
+                <button type="button" className="btn alt sm" onClick={() => setConfirmDel(false)}>
+                  Keep
+                </button>
+              </span>
+            )}
+          </div>
+          {dataMsg && (
+            <p className="small" role="status" style={{ marginTop: 8 }}>
+              {dataMsg}
+            </p>
+          )}
+        </div>
       </aside>
 
       <form

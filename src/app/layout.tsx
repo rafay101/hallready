@@ -7,11 +7,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hallready.vercel.app"),
-  title: "HallReady: Martyn's Law, sorted for village halls and churches",
+  title: "HallReady: Martyn's Law, sorted for community venues",
   description:
-    "Build your Martyn's Law standard tier procedures in under an hour, then brief every hirer and volunteer with one link or a QR poster. Made for volunteer-run halls, churches and community venues.",
+    "Build your Martyn's Law standard tier procedures in under an hour, then brief every hirer and volunteer with one link or a QR poster. Made for halls, churches, clubs, pubs and community venues.",
   openGraph: {
-    title: "HallReady: Martyn's Law, sorted for village halls and churches",
+    title: "HallReady: Martyn's Law, sorted for community venues",
     description: "Your four procedures, a hirer briefing link and the record that shows you did it. Build free in under an hour.",
     type: "website",
     locale: "en_GB",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "HallReady: Martyn's Law, sorted for village halls and churches",
+    title: "HallReady: Martyn's Law, sorted for community venues",
     description: "Your four procedures, a hirer briefing link and the record that shows you did it.",
   },
   alternates: { canonical: "/" },
@@ -38,6 +38,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <span className="brand-text">HallReady</span>
             </Link>
             <nav className="nav" aria-label="Main">
+              <Link href="/venues" className="link">
+                Venues
+              </Link>
               <Link href="/martyns-law" className="link">
                 The law explained
               </Link>
@@ -62,7 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   <Logo size={26} /> HallReady
                 </Link>
                 <p style={{ maxWidth: 380 }}>
-                  Martyn&apos;s Law procedures and hirer briefings for village halls, churches and community venues.
+                  Martyn&apos;s Law procedures and hirer briefings for halls, churches, clubs, pubs and every community venue.
                 </p>
               </div>
               <div>
@@ -77,13 +80,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <h4>Learn</h4>
                 <ul>
                   <li><Link href="/martyns-law">Martyn&apos;s Law explained</Link></li>
-                  <li><Link href="/martyns-law/village-halls">For village halls</Link></li>
-                  <li><Link href="/martyns-law/churches">For churches</Link></li>
-                  <li><Link href="/martyns-law/sports-clubs">For sports clubs</Link></li>
-                  <li><Link href="/martyns-law/pubs">For pubs and venues</Link></li>
+                  <li><Link href="/venues">Guides by venue type</Link></li>
+                  <li><Link href="/martyns-law/village-halls">Village halls</Link></li>
+                  <li><Link href="/martyns-law/churches">Churches</Link></li>
+                  <li><Link href="/martyns-law/sports-clubs">Sports clubs</Link></li>
+                  <li><Link href="/martyns-law/pubs">Pubs and bars</Link></li>
                   <li><Link href="/#faq">Questions</Link></li>
                   <li><Link href="/terms">Terms</Link></li>
                   <li><Link href="/privacy">Privacy</Link></li>
+                  <li><Link href="/account">Manage or cancel plan</Link></li>
+                  <li><Link href="/unsubscribe">Unsubscribe</Link></li>
                 </ul>
               </div>
             </div>

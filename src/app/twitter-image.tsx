@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "HallReady: Martyn's Law procedures for village halls, churches and clubs";
+export const alt = "HallReady: Martyn's Law procedures for community venues";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -19,7 +19,7 @@ export default function OgImage() {
           <div style={{ fontSize: 84, fontWeight: 700, letterSpacing: -3, lineHeight: 1.02, display: "flex", flexWrap: "wrap" }}>
             Martyn&apos;s Law, <span style={{ color: "#ff5b2e", marginLeft: 22 }}>sorted</span>
           </div>
-          <div style={{ fontSize: 84, fontWeight: 700, letterSpacing: -3, lineHeight: 1.02 }}>for halls and churches.</div>
+          <div style={{ fontSize: 84, fontWeight: 700, letterSpacing: -3, lineHeight: 1.02 }}>for community venues.</div>
           <div style={{ fontSize: 32, color: "#4a433c", marginTop: 28 }}>Four procedures, a hirer briefing link and the records to prove it.</div>
         </div>
         <div style={{ display: "flex", gap: 14, fontSize: 24 }}>

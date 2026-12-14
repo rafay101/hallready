@@ -1,0 +1,12 @@
+// Business details shown in the legal pages. Set these in Vercel environment variables:
+// NEXT_PUBLIC_TRADING_NAME (e.g. "HallReady Ltd" or "Jane Smith trading as HallReady")
+// NEXT_PUBLIC_CONTACT_EMAIL (e.g. hello@yourdomain.co.uk)
+// NEXT_PUBLIC_BUSINESS_ADDRESS (optional postal address)
+export const site = {
+  name: "HallReady",
+  url: "https://hallready.vercel.app",
+  tradingName: process.env.NEXT_PUBLIC_TRADING_NAME || "HallReady",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
+  address: process.env.NEXT_PUBLIC_BUSINESS_ADDRESS || "",
+  updated: "14 December 2026",
+};
