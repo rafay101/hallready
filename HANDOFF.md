@@ -65,10 +65,13 @@ Business model: free to build and preview. £49 per venue per year unlocks the c
 - Redesign (13 Dec): modern minimal look, illustrations, product screenshots, a comparison table, a fuller FAQ and the `/martyns-law` guide page.
 - Growth round (13 Dec, afternoon): email sign-up with consent on the scope check, home page and guides; sample answers for a church, sports club and pub; briefing cards, briefing script, floor-plan sheet and Word export in the pack; four search pages plus sitemap and robots; link preview image; design polish (warm single-hue greys, tinted shadows, left-aligned headings, no sideways scrolling on phones, bigger small text, slashed zeros, hanging quotes, hero fills the screen); privacy notice updated for sign-ups; partner pitch and three email templates.
 - Legal and trust pass (14 Dec), from Rafay's 17-point checklist: full UK GDPR privacy policy with subprocessors table, no-cookie/no-tracker statement and no-AI-training promise; terms with liability cap, auto-renewal, online cancellation, 14-day refunds, no uptime promise and no SOC 2 claims; terms tick box before checkout with acceptance stored in Stripe metadata; online cancellation page; download, load and delete your data in the builder; unsubscribe page. All npm packages are permissive (MIT/Apache/ISC/BSD; Geist font OFL; sharp's libvips is LGPL, dynamically linked, fine).
+- Site extras (14 Dec): sign-ups now get a free one-page checklist PDF (`public/martyns-law-checklist.pdf`, printed from `/checklist`); a sample pack PDF (`public/sample-pack.pdf`); an About page (names and photos in `src/lib/about.ts`); cookie-free Vercel Web Analytics in code (switch it on in Vercel > Analytics).
 - Home page widened from halls and churches to all community venues, plus 10 new venue guides (14 in total).
 - Copy avoids "guaranteed compliant" claims, in line with the SIA's March 2026 warning about paid compliance packages.
 
 ## To do next, in order
+
+Full checklist: HallReady to-do list doc, https://claude.ai/artifact/QsU8jDzr54VZonbPjvwPRd
 
 1. **Payments:** create the Stripe product and price, add the keys, and do a test purchase.
 2. **Business basics:** trading name, contact email and address (add them as the `NEXT_PUBLIC_*` env vars above so the legal pages fill in), sole trader or Ltd registration, a written split between the founders, ICO fee check.
