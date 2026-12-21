@@ -51,6 +51,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/#pricing" className="link">
                 Pricing
               </Link>
+              <Link href="/pilot" className="link nav-pilot">
+                Free pilot
+              </Link>
               <Link href="/build" className="btn sm">
                 Start free
               </Link>

@@ -105,9 +105,9 @@ export default function Home() {
       <section className="hero">
         <div className="wrap">
           <div>
-            <span className="pill">
-              <span className="dot" /> Duties expected spring 2027: about three committee meetings away
-            </span>
+            <Link href="/pilot" className="pill pill-link">
+              <span className="dot" /> Duties expected spring 2027 <span className="pill-sep">·</span> <b>Free pilot for 10 London venues</b> <Arrow size={14} />
+            </Link>
             <h1>
               Martyn&apos;s Law, <em>sorted</em> for community venues.
             </h1>
@@ -483,6 +483,9 @@ export default function Home() {
             <Link href="/build" className="btn accent lg" style={{ width: "100%" }}>
               Start free <Arrow className="arrow" />
             </Link>
+            <p className="price-foot">
+              Running a London venue? <Link href="/pilot">Try it free for a year in our pilot.</Link>
+            </p>
           </div>
         </div>
       </section>
