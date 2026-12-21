@@ -431,7 +431,7 @@ export default function Home() {
               </thead>
               <tbody>
                 {[
-                  ["Cost", "Free", "£300 to £1,000+", "£49 a year"],
+                  ["Cost", "Free", "£300 to £1,000+", "£49, then £29 a year"],
                   ["Time for a volunteer", "A weekend of writing", "Meetings and site visits", "Under an hour"],
                   ["Written for your building", "You fill every gap", "Yes", "Yes, from your answers"],
                   ["Hirer briefing link and QR poster", "No", "Rarely", "Yes"],
@@ -468,9 +468,9 @@ export default function Home() {
           <div className="price-card">
             <span className="eyebrow" style={{ color: "#ff8a66" }}>One venue · 12 months</span>
             <div className="price">
-              £49 <small>per year</small>
+              £49 <small>first year</small>
             </div>
-            <p className="muted" style={{ margin: 0 }}>About the cost of one evening&apos;s hire.</p>
+            <p className="muted" style={{ margin: 0 }}>Then £29 a year to keep it live. Cancel online any time.</p>
             <ul className="ticks">
               <li>Full procedures pack, no watermark</li>
               <li>Hirer and volunteer briefing link</li>

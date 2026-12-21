@@ -556,3 +556,18 @@ blockquote, .prose blockquote { hanging-punctuation: first; }
 .founder img { border-radius: 50%; flex: none; object-fit: cover; }
 .founder b { display: block; font-size: 17px; }
 .founder p { margin: 6px 0 0; font-size: 15.5px; }
+
+/* Free pilot */
+.h1-sm { font-size: clamp(34px, 4.4vw, 52px); line-height: 1.04; letter-spacing: -.03em; margin: 10px 0 16px; }
+.pilot-form, .pilot-done { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 28px; box-shadow: 0 1px 2px rgba(48, 28, 12, .04), 0 18px 40px -24px rgba(48, 28, 12, .22); }
+.pf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; margin-bottom: 18px; }
+.pf-grid label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.pf-grid input, .pf-grid select { width: 100%; }
+.pilot-form .btn { width: 100%; margin-top: 18px; }
+.pilot-done h3 { margin: 0 0 8px; font-size: 24px; }
+.pilot-done .code { font-family: var(--font-geist-mono), ui-monospace, monospace; background: var(--bg); border: 1px dashed var(--line-2); padding: 2px 8px; border-radius: 6px; letter-spacing: .04em; }
+.pilot-code { display: flex; gap: 8px; margin-top: 14px; }
+.pilot-code input { flex: 1; min-width: 0; }
+@media (max-width: 640px) { .pf-grid { grid-template-columns: 1fr; } .pilot-form, .pilot-done { padding: 20px; } }
+.sidecard.dark .pilot-code input { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .18); color: #fff; min-height: 40px; }
+.sidecard.dark .pilot-code input::placeholder { color: #9a9ea8; }

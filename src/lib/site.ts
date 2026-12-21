@@ -8,5 +8,8 @@ export const site = {
   tradingName: process.env.NEXT_PUBLIC_TRADING_NAME || "HallReady",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
   address: process.env.NEXT_PUBLIC_BUSINESS_ADDRESS || "",
-  updated: "14 December 2026",
+  updated: "21 December 2026",
+  // Pricing: first year includes a one-off set-up fee, then the yearly renewal.
+  priceFirstYear: 49,
+  priceRenewal: 29,
 };

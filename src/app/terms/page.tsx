@@ -14,8 +14,8 @@ export default function Terms() {
 
       <div className="callout">
         <p>
-          <b>The short version.</b> Building and previewing is free. Unlocking a venue costs £49 and lasts 12 months. If you choose a yearly plan it renews
-          automatically each year until you cancel, which you can do online in two clicks. HallReady helps you write your procedures, but it isn&apos;t
+          <b>The short version.</b> Building and previewing is free. Unlocking a venue costs £49 for the first 12 months (£29 for the yearly plan plus a one-off £20 set-up fee). It then
+          renews automatically at £29 a year until you cancel, which you can do online in two clicks. HallReady helps you write your procedures, but it isn&apos;t
           legal advice and the decisions stay yours.
         </p>
       </div>
@@ -35,7 +35,7 @@ export default function Terms() {
 
       <h2>3. Price, renewal and cancellation</h2>
       <ul>
-        <li>The price is shown before you pay, including any VAT.</li>
+        <li>The price is shown before you pay, including any VAT. The first year is £49, made up of the £29 yearly plan and a one-off £20 set-up fee. Each renewal after that is £29.</li>
         <li>
           <b>Automatic renewal:</b> if you buy a yearly plan, it renews on the same date each year at the price shown at checkout, and we charge the card you
           used. We will email you at least 7 days before each renewal with the date and amount.

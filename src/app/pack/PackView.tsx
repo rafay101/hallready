@@ -128,6 +128,7 @@ export default function PackView() {
   const [check, setCheck] = useState({ name: "", date: "", code: "" });
   const [ready, setReady] = useState(false);
   const [agreed, setAgreed] = useState(false);
+  const [pilot, setPilot] = useState("");
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -176,6 +177,21 @@ export default function PackView() {
       else setStatus(j.error || "Checkout isn't available yet.");
     } catch {
       setStatus("Checkout isn't available right now. Please try again.");
+    }
+  }
+
+  async function applyPilotCode(e: React.FormEvent) {
+    e.preventDefault();
+    setStatus("Checking your code…");
+    try {
+      const r = await fetch("/api/pilot-code", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ code: pilot }) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error);
+      setUnlocked();
+      setU(true);
+      setStatus("Pilot code accepted. Your pack is unlocked for 12 months. Thank you for helping us test HallReady.");
+    } catch (err) {
+      setStatus(err instanceof Error && err.message ? err.message : "That code didn't work.");
     }
   }
 
@@ -263,7 +279,7 @@ export default function PackView() {
             <div className="sidecard dark">
               <span className="eyebrow" style={{ color: "#ff8a66" }}>Free preview</span>
               <h3>Unlock this venue</h3>
-              <div className="price-mini">£49<span style={{ fontSize: 16, color: "#b6bac4", fontWeight: 400, letterSpacing: 0 }}> / year</span></div>
+              <div className="price-mini">£49<span style={{ fontSize: 16, color: "#b6bac4", fontWeight: 400, letterSpacing: 0 }}> first year</span></div>
               <p>Remove the DRAFT watermark and get your hirer briefing link, QR poster, code checker and review reminder.</p>
               <label className="check small terms-tick">
                 <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
@@ -275,9 +291,18 @@ export default function PackView() {
                 Unlock for £49 <Arrow size={16} className="arrow" />
               </button>
               <p className="renew-note">
-                Renews automatically at £49 a year until you cancel. We email you 7 days before. Cancel online any time on{" "}
+                Then renews automatically at £29 a year until you cancel. We email you 7 days before. Cancel online any time on{" "}
                 <Link href="/account">Manage plan</Link>. 14-day refund.
               </p>
+              <form className="pilot-code" onSubmit={applyPilotCode}>
+                <label htmlFor="pilot-code" className="sr-only">
+                  Pilot code
+                </label>
+                <input id="pilot-code" type="text" placeholder="Have a pilot code?" value={pilot} onChange={(e) => setPilot(e.target.value)} />
+                <button className="btn alt sm" type="submit" disabled={!pilot.trim()}>
+                  Apply
+                </button>
+              </form>
             </div>
           ) : (
             <div className="sidecard">

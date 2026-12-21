@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...guides.map((g) => ({ url: `${base}/martyns-law/${g.slug}`, changeFrequency: "monthly" as const, priority: 0.8 })),
     { url: `${base}/venues`, changeFrequency: "monthly", priority: 0.85 },
     { url: `${base}/about`, changeFrequency: "yearly", priority: 0.5 },
+    { url: `${base}/pilot`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/build`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/privacy`, changeFrequency: "yearly", priority: 0.2 },
     { url: `${base}/terms`, changeFrequency: "yearly", priority: 0.2 },

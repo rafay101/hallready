@@ -77,6 +77,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   <li><Link href="/#pricing">Pricing</Link></li>
                   <li><Link href="/sample-pack.pdf">Sample pack (PDF)</Link></li>
                   <li><Link href="/about">About us</Link></li>
+                  <li><Link href="/pilot">Free pilot</Link></li>
                 </ul>
               </div>
               <div>
