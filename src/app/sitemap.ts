@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
+import { site } from "@/lib/site";
 import { guides } from "@/lib/guides";
 
-const base = "https://hallready.vercel.app";
+const base = site.url;
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: base, changeFrequency: "weekly", priority: 1 },

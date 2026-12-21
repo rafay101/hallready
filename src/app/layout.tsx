@@ -2,12 +2,15 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GeistSans } from "geist/font/sans";
+import { site } from "@/lib/site";
 import { GeistMono } from "geist/font/mono";
 import { Logo } from "@/components/icons";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://hallready.vercel.app"),
+  metadataBase: new URL(site.url),
+  // Google Search Console: set NEXT_PUBLIC_GSC_VERIFICATION to the code from the HTML-tag method.
+  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } } : {}),
   title: "HallReady: Martyn's Law, sorted for community venues",
   description:
     "Build your Martyn's Law standard tier procedures in under an hour, then brief every hirer and volunteer with one link or a QR poster. Made for halls, churches, clubs, pubs and community venues.",
