@@ -128,16 +128,11 @@ export default function PackView() {
   const [check, setCheck] = useState({ name: "", date: "", code: "" });
   const [ready, setReady] = useState(false);
   const [agreed, setAgreed] = useState(false);
-  const [pilot, setPilot] = useState("");
-  const [isPilot, setIsPilot] = useState(false);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setV(loadVenue() ?? emptyVenue);
     setU(isUnlocked());
-    try {
-      setIsPilot(localStorage.getItem("hallready.pilot.v1") === "1" || new URLSearchParams(window.location.search).has("pilot"));
-    } catch {}
     setReady(true);
     const sid = new URLSearchParams(window.location.search).get("session_id");
     if (sid) {
@@ -181,21 +176,6 @@ export default function PackView() {
       else setStatus(j.error || "Checkout isn't available yet.");
     } catch {
       setStatus("Checkout isn't available right now. Please try again.");
-    }
-  }
-
-  async function applyPilotCode(e: React.FormEvent) {
-    e.preventDefault();
-    setStatus("Checking your code…");
-    try {
-      const r = await fetch("/api/pilot-code", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ code: pilot }) });
-      const j = await r.json();
-      if (!j.ok) throw new Error(j.error);
-      setUnlocked();
-      setU(true);
-      setStatus("Pilot code accepted. Your pack is unlocked for 12 months. Thank you for helping us test HallReady.");
-    } catch (err) {
-      setStatus(err instanceof Error && err.message ? err.message : "That code didn't work.");
     }
   }
 
@@ -298,17 +278,6 @@ export default function PackView() {
                 Then renews automatically at £29 a year until you cancel. We email you 7 days before. Cancel online any time on{" "}
                 <Link href="/account">Manage plan</Link>. 14-day refund.
               </p>
-              {isPilot && (
-              <form className="pilot-code" onSubmit={applyPilotCode}>
-                <label htmlFor="pilot-code" className="sr-only">
-                  Pilot code
-                </label>
-                <input id="pilot-code" type="text" placeholder="Have a pilot code?" value={pilot} onChange={(e) => setPilot(e.target.value)} />
-                <button className="btn alt sm" type="submit" disabled={!pilot.trim()}>
-                  Apply
-                </button>
-              </form>
-              )}
             </div>
           ) : (
             <div className="sidecard">
