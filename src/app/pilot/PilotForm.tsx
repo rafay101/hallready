@@ -22,6 +22,9 @@ export default function PilotForm() {
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || "Please try again.");
       setCode(j.code || "");
+      try {
+        localStorage.setItem("hallready.pilot.v1", "1");
+      } catch {}
       setState("done");
     } catch (err) {
       setState("error");

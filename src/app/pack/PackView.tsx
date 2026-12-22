@@ -129,11 +129,15 @@ export default function PackView() {
   const [ready, setReady] = useState(false);
   const [agreed, setAgreed] = useState(false);
   const [pilot, setPilot] = useState("");
+  const [isPilot, setIsPilot] = useState(false);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setV(loadVenue() ?? emptyVenue);
     setU(isUnlocked());
+    try {
+      setIsPilot(localStorage.getItem("hallready.pilot.v1") === "1" || new URLSearchParams(window.location.search).has("pilot"));
+    } catch {}
     setReady(true);
     const sid = new URLSearchParams(window.location.search).get("session_id");
     if (sid) {
@@ -294,6 +298,7 @@ export default function PackView() {
                 Then renews automatically at £29 a year until you cancel. We email you 7 days before. Cancel online any time on{" "}
                 <Link href="/account">Manage plan</Link>. 14-day refund.
               </p>
+              {isPilot && (
               <form className="pilot-code" onSubmit={applyPilotCode}>
                 <label htmlFor="pilot-code" className="sr-only">
                   Pilot code
@@ -303,6 +308,7 @@ export default function PackView() {
                   Apply
                 </button>
               </form>
+              )}
             </div>
           ) : (
             <div className="sidecard">

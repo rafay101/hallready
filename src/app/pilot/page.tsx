@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Free pilot for London venues | HallReady",
   description: "We're looking for ten community venues to try HallReady free for a year and tell us what to improve.",
   alternates: { canonical: "/pilot" },
+  robots: { index: false, follow: false },
 };
 
 export default function Pilot() {
