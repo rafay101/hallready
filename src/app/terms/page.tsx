@@ -35,7 +35,7 @@ export default function Terms() {
 
       <h2>3. Price, renewal and cancellation</h2>
       <ul>
-        <li>The price is shown before you pay, including any VAT. The first year is £49, made up of the £29 yearly plan and a one-off £20 set-up fee. Each renewal after that is £29.</li>
+        <li>The price shown before you pay is the full price. The first year is £49, made up of the £29 yearly plan and a one-off £20 set-up fee. Each renewal after that is £29.</li>
         <li>
           <b>Automatic renewal:</b> if you buy a yearly plan, it renews on the same date each year at the price shown at checkout, and we charge the card you
           used. We will email you at least 7 days before each renewal with the date and amount.

@@ -294,6 +294,15 @@ export function buildPack(v: Venue): Section[] {
             "Has the official guidance changed since our last review?",
           ],
         },
+        {
+          kind: "table",
+          head: ["Why our procedures are reasonable for this venue", "Our reasons"],
+          rows: [
+            ["Why these exits, safer areas and alerts suit our building", blank + blank],
+            ["What we can do with our volunteers, time and money", blank + blank],
+            ["What else we considered, and why we did not do it", blank + blank],
+          ],
+        },
         { kind: "table", head: ["Date reviewed", "Reviewed by", "Changes made"], rows: [], blankRows: 4 },
       ],
     },

@@ -61,7 +61,8 @@ export default function Guide() {
           <div className="callout">
             <p>
               <b>In one sentence:</b> if 200 or more people can be at your venue at the same time, you will need to tell the
-              SIA, and have simple written plans for an attack that the people running your events know about.
+              SIA, and have simple procedures for an attack that the people running your events know about. The law doesn&apos;t
+              require a written document at the standard tier, but the official guidance recommends writing them down.
             </p>
           </div>
 

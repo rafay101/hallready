@@ -170,8 +170,9 @@ export default function Home() {
                 (Protection of Premises) Act 2025.
               </p>
               <p className="lead" style={{ marginBottom: 24 }}>
-                For a hall, church, clubhouse or small venue, it is not about guards or scanners. It is about simple, written plans that
-                the people running each event actually know.
+                For a hall, church, clubhouse or small venue, it is not about guards or scanners. It is about simple procedures that
+                the people running each event actually know. The law doesn&apos;t ask for a written document at this level, but the official
+                guidance recommends one.
               </p>
               <Link href="/martyns-law" className="btn alt" style={{ background: "transparent", color: "#fff", borderColor: "#3a3f4b" }}>
                 Read the full plain-English guide <Arrow className="arrow" />

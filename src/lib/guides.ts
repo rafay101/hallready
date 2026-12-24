@@ -130,7 +130,7 @@ export const guides: Guide[] = [
       "Food and drink is a listed use in Schedule 1. A pub, bar or club that can expect 200 or more people at once from time to time is in scope.",
       "Land attached to the building counts. The official factsheet uses a pub with a beer garden as an example, so count the garden on a busy summer day.",
       "Think about live music, sports screenings, quiz nights, festivals and private hires in a function room.",
-      "Under 800 at once means the standard tier: written procedures that staff know, not the enhanced-tier security measures.",
+      "Under 800 at once means the standard tier: procedures that staff know, not the enhanced-tier security measures.",
     ],
     watch: [
       { q: "Who is the responsible person?", a: "Whoever controls the premises: often the operator or tenant rather than the freeholder or brewery. Check your lease and licence." },
@@ -192,13 +192,13 @@ export const guides: Guide[] = [
     lead: "Every place of worship that can expect 200 or more people at once is covered, and all of them stay in the standard tier however big they are.",
     inScope: [
       "Places of worship are a listed use in Schedule 1. If 200 or more people can reasonably be expected at once from time to time, the building is in scope.",
-      "Places of worship are always in the standard tier, even above 800 people, so the duty is written procedures, not security measures such as searches.",
+      "Places of worship are always in the standard tier, even above 800 people, so the duty is simple procedures, not security measures such as searches.",
       "Count your busiest days, not a normal week: Friday prayers, Eid, Vaisakhi, Diwali, the High Holy Days, weddings, funerals and community meals.",
       "Attached community halls, schools or kitchens used for events can be part of the same premises if they are under the same control.",
     ],
     watch: [
       { q: "Who is the responsible person?", a: "The person or body in control of the premises, usually the management committee or trustees of the charity. Check your governing document." },
-      { q: "We already have security volunteers. Is that enough?", a: "Volunteers help, but the law asks for written procedures for evacuation, invacuation, lockdown and communication that those volunteers know about." },
+      { q: "We already have security volunteers. Is that enough?", a: "Volunteers help, but the law asks for procedures for evacuation, invacuation, lockdown and communication, and those volunteers need to know them. Writing them down isn't a legal requirement at this tier, but the official guidance recommends it." },
       { q: "What about overflow crowds outside?", a: "Plan where people go if they need to move inside or away, and how you will tell a large crowd quickly, for example through the PA." },
     ],
     hirers: "Many places of worship host weddings, classes and visiting speakers. Give every organiser the briefing with their booking, brief stewards before big festivals, and keep a log.",
@@ -223,7 +223,7 @@ export const guides: Guide[] = [
     lead: "Grassroots venues between 200 and 799 people are in the standard tier. Here is what that means on a busy gig night.",
     inScope: [
       "Entertainment and leisure is a listed use in Schedule 1. A venue that can expect 200 or more people at once from time to time is in scope.",
-      "From 200 to 799 at once you are in the standard tier: written procedures that staff know. At 800 or more, the enhanced tier adds security measures and a designated senior individual.",
+      "From 200 to 799 at once you are in the standard tier: procedures that staff know. At 800 or more, the enhanced tier adds security measures and a designated senior individual.",
       "Use your real busiest nights to count, including staff, artists, crew and door staff.",
       "A one-off event with 800 or more, controlled access and tickets may count as a qualifying event in its own right; check the guidance.",
     ],
@@ -292,7 +292,7 @@ export const guides: Guide[] = [
     watch: [
       { q: "Who is the responsible person?", a: "The operator in control of the venue. Planners and caterers are not, but they need to know your procedures." },
       { q: "How do we brief external suppliers?", a: "Send the briefing link with the event sheet and ask the band, DJ and caterer lead to confirm. The log is your record." },
-      { q: "Do we need extra security staff?", a: "No. The standard tier asks for written procedures that people know about." },
+      { q: "Do we need extra security staff?", a: "No. The standard tier asks for procedures that the people running events know about." },
     ],
     hirers: "On a wedding day, many of the people in charge are not your staff. A briefing link for the planner and suppliers, and a short script for the event manager, close that gap.",
     checklist: [

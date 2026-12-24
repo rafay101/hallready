@@ -520,8 +520,9 @@ blockquote, .prose blockquote { hanging-punctuation: first; }
 .renew-note { font-size: 13.5px; line-height: 1.45; color: var(--muted); margin: 12px 0 0; }
 .sidecard.dark .renew-note { color: #bfb6ac; }
 .btn[disabled] { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
-.legal-table { min-width: 640px; font-size: 14.5px; }
-.legal-table tbody th { font-weight: 600; color: var(--ink); width: 26%; }
+.legal-table { font-size: 14.5px; }
+.legal-table tbody th { font-weight: 600; color: var(--ink); }
+@media (min-width: 721px) { .legal-table { min-width: 640px; } .legal-table tbody th { width: 26%; } }
 .legalpage h2 { margin-top: 40px; font-size: 26px; }
 .datatools { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
 .datatools b { font-size: 14px; }

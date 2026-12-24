@@ -9,6 +9,8 @@ const subprocessors: [string, string, string, string][] = [
   ["Vercel Inc.", "Website hosting, cookie-free visitor statistics and private storage of email sign-ups", "Storage in London (UK); requests may be served from the US and elsewhere", "UK IDTA / EU SCCs"],
   ["Stripe Payments Europe Ltd and Stripe Inc.", "Taking payments, subscriptions, receipts and cancellations", "EU, UK, US", "UK IDTA / EU SCCs, Data Privacy Framework"],
   ["Buttondown (only once switched on)", "Sending the newsletter and handling unsubscribes", "US", "UK IDTA / EU SCCs"],
+  ["Google (Workspace)", "Our email inbox, and the list of organisations we contact", "UK, EU, US and elsewhere", "UK IDTA / EU SCCs, Data Privacy Framework"],
+  ["Mailmeteor SAS (France)", "Sending emails to organisations we contact", "EU, US and elsewhere", "UK adequacy rules for the EU; Mailmeteor's data processing terms elsewhere"],
   ["GitHub Inc.", "Hosts our source code. No customer data is stored there", "US", "Not applicable"],
 ];
 
@@ -21,8 +23,8 @@ export default function Privacy() {
 
       <div className="callout">
         <p>
-          <b>The short version.</b> Your venue&apos;s answers stay in your own browser and never reach us. We only hold your email address if you sign up
-          for reminders, and your payment details are handled by Stripe. We don&apos;t sell data, we don&apos;t use advertising or tracking cookies, and
+          <b>The short version.</b> Your venue&apos;s answers stay in your own browser and never reach us. We hold your email address if you sign up
+          for reminders or write to us, and published contact details for some venues we think Martyn&apos;s Law may affect. Payments are handled by Stripe. We don&apos;t sell data, we don&apos;t use advertising or tracking cookies, and
           we never use your data to train AI models.
         </p>
       </div>
@@ -76,6 +78,18 @@ export default function Privacy() {
               <td data-label="Kept">Up to 6 years after the last payment, for tax records</td>
             </tr>
             <tr>
+              <th scope="row">Messages you send us (name, email address, what you write)</th>
+              <td data-label="Why">To reply and help you.</td>
+              <td data-label="Basis">Legitimate interests, or contract if you are a customer</td>
+              <td data-label="Kept">Up to 2 years after our last message</td>
+            </tr>
+            <tr>
+              <th scope="row">Organisation name, address, website, phone and published email (see &ldquo;If we contact your organisation&rdquo; below)</th>
+              <td data-label="Why">To tell organisations that Martyn&apos;s Law may affect about HallReady.</td>
+              <td data-label="Basis">Legitimate interests</td>
+              <td data-label="Kept">Up to 6 months if you don&apos;t reply. If you say no, we keep just enough to make sure we don&apos;t contact you again</td>
+            </tr>
+            <tr>
               <th scope="row">Page view counts (page, referring site, country, device type)</th>
               <td data-label="Why">To see which pages help people. Counted without cookies and without storing your IP address.</td>
               <td data-label="Basis">Legitimate interests</td>
@@ -90,6 +104,20 @@ export default function Privacy() {
           </tbody>
         </table>
       </div>
+
+      <h2 id="outreach">If we contact your organisation</h2>
+      <p>
+        We may email organisations that Martyn&apos;s Law could affect. We get the organisation&apos;s name, type, address, website, phone number and published
+        email address from the Charity Commission&apos;s public register and from organisations&apos; own websites. Sometimes an email address identifies a
+        person, and then it is personal data.
+      </p>
+      <p>
+        We rely on legitimate interests: our interest in telling relevant organisations about HallReady, balanced against your rights. We use general
+        addresses where we can, and send one follow-up at most.
+      </p>
+      <p>
+        <b>You can object at any time.</b> Reply &ldquo;no thanks&rdquo; or email <Contact />, and we will stop. We don&apos;t need a reason.
+      </p>
 
       <h2>Cookies and tracking</h2>
       <p>
@@ -133,7 +161,7 @@ export default function Privacy() {
         <li>give you a copy of the personal data we hold about you,</li>
         <li>correct it, delete it, or restrict how we use it,</li>
         <li>send it to you or someone else in a reusable format,</li>
-        <li>stop using it, including withdrawing consent to emails at any time.</li>
+        <li>stop using it, including objecting to marketing or withdrawing consent to emails at any time.</li>
       </ul>
       <p>
         <b>Do it yourself:</b> download or delete your venue answers on the <Link href="/build">builder page</Link> (bottom of the left-hand panel), and
