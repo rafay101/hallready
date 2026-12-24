@@ -1,6 +1,6 @@
 # HallReady handoff
 
-Written 13 December 2026 (updated 14 December 2026) so a co-founder can pick this up without any other context.
+Written 13 December 2026 (updated 24 December 2026) so a co-founder can pick this up without any other context.
 
 ## What HallReady is
 
@@ -8,7 +8,7 @@ A web app that helps community venues (village halls, churches, mosques and temp
 
 The venue answers plain questions. HallReady writes its four procedures (evacuation, invacuation, lockdown, communication) and puts them in a 16-part pack with capacity evidence, roles, a hire agreement clause, an SIA notification record, a briefing log, an annual review checklist, cut-out volunteer briefing cards, a 10-minute briefing script and a floor-plan sheet. Unlocked venues can also download an editable Word copy. **What makes it different:** every venue gets a hirer briefing link and a QR poster. Hirers read a 2-minute briefing on their phone and get a confirmation code, which the venue writes in its log.
 
-Business model: free to build and preview. £49 per venue per year unlocks the clean pack, the hirer link, the QR poster, the code checker and the review reminder. (Pricing is still open: see "Decisions still open".)
+Business model: free to build and preview. £49 for the first year, then £29 a year, unlocks the clean pack, the hirer link, the QR poster, the code checker and the review reminder.
 
 ## Links and access
 
@@ -56,7 +56,7 @@ Business model: free to build and preview. £49 per venue per year unlocks the c
 
 **Run it locally:** `npm install`, then `npm run dev`, then open http://localhost:3000. Before pushing, run `npm run build` and `npm run lint`.
 
-**Switch on payments:** in Vercel, add `STRIPE_SECRET_KEY` and `STRIPE_PRICE_ID`, then redeploy. Checkout is a yearly subscription by default, so the price must be a recurring yearly price (set `STRIPE_MODE=payment` for a one-off price instead, and change the renewal wording on the pack page and in the terms). In Stripe: turn on the customer portal (Settings > Billing > Customer portal, allow cancellation), copy its login link into `NEXT_PUBLIC_STRIPE_PORTAL_URL`, and turn on emails about upcoming renewals (the terms promise 7 days' notice). Test with Stripe test keys and card 4242 4242 4242 4242 first.
+**Switch on payments:** in Vercel, add `STRIPE_SECRET_KEY` and `STRIPE_PRICE_ID`, then redeploy. Checkout is a yearly subscription by default, so the price must be the £29 recurring yearly price. The site adds a one-off £20 set-up fee to the first invoice (`STRIPE_SETUP_FEE_PENCE`), which makes the first year £49 (set `STRIPE_MODE=payment` for a one-off price instead, and change the renewal wording on the pack page and in the terms). In Stripe: turn on the customer portal (Settings > Billing > Customer portal, allow cancellation), copy its login link into `NEXT_PUBLIC_STRIPE_PORTAL_URL`, and turn on emails about upcoming renewals (the terms promise 7 days' notice). Test with Stripe test keys and card 4242 4242 4242 4242 first.
 
 ## Done so far
 
@@ -71,21 +71,29 @@ Business model: free to build and preview. £49 per venue per year unlocks the c
 
 ## To do next, in order
 
-Full checklist: HallReady to-do list doc, https://claude.ai/artifact/QsU8jDzr54VZonbPjvwPRd
+Nothing below has been started yet (checked 24 December 2026).
 
-1. **Payments:** create the Stripe product and price, add the keys, and do a test purchase.
-2. **Business basics:** trading name, contact email and address (add them as the `NEXT_PUBLIC_*` env vars above so the legal pages fill in), sole trader or Ltd registration, a written split between the founders, ICO fee check.
-3. **Before the first sale:** a solicitor review of the pack wording and disclaimer, plus professional indemnity insurance (about £600 to £1,500 in total, per Tetsuro's plan).
-4. **Newsletter:** sign-ups are already being saved. Make a free Buttondown account, add its API key as `BUTTONDOWN_API_KEY` in Vercel, and new sign-ups are copied there automatically (import the CSV for earlier ones). Write a first "deadline update" email.
-5. **Search:** add the site to Google Search Console and submit `/sitemap.xml`. More pages worth adding to `guides.ts`: scout and guide huts, schools' community lettings, "invacuation plan template", "hirer briefing template".
-6. **Partners:** fill in names and contact details in the partner emails, then send to ACRE county advisers, dioceses and county sports partnerships. Offer a free member webinar and a co-branded page.
-7. **Deadline:** everything live by **31 January 2027**, since most sales will land in February and March.
+1. **Domain and business email (by 29 December):** buy gethallready.co.uk at Cloudflare, connect it in Vercel, set `NEXT_PUBLIC_SITE_URL`, and set up hello@gethallready.co.uk with SPF, DKIM and DMARC. The inbox needs about a week of normal use before any outreach.
+2. **Business basics:** trading name, contact email and address (add them as the `NEXT_PUBLIC_*` env vars above so the legal pages fill in), sole trader or Ltd registration, a written split between the founders, and the ICO fee.
+3. **Payments (before the first outreach email):** create a £29 yearly recurring price in Stripe, add the keys, set up the customer portal and do a test purchase. The outreach email gives the price, so venues need to be able to pay.
+4. **Before the first sale:** a solicitor review of the pack wording and disclaimer, plus professional indemnity insurance (about £600 to £1,500 in total, per Tetsuro's plan).
+5. **London outreach (planned from 5 January 2027):** 223 venues, up to 25 emails a day, Tuesdays to Thursdays. Check first that each one really runs a venue. The other 27 on the list are unincorporated charities and must not be cold emailed.
+6. **Compare with the SIA's planning tool:** the SIA published a free standard tier planning tool on 9 November 2026. Check that the pack covers everything it asks for.
+7. **Newsletter:** sign-ups are already being saved. Make a free Buttondown account, add its API key as `BUTTONDOWN_API_KEY` in Vercel, and new sign-ups are copied there automatically.
+8. **Search:** add the site to Google Search Console (code goes in `NEXT_PUBLIC_GSC_VERIFICATION`) and submit `/sitemap.xml`.
+9. **Partners:** find named contacts, then send the partner emails to ACRE county advisers, dioceses and county sports partnerships.
+10. **Deadline:** everything live by **31 January 2027**, since most sales should land in February and March.
+
+## Decided
+
+- **Price:** £49 for the first year, then £29 a year (decided 21 December 2026).
+- **No free pilot** (scrapped 22 December 2026). Building and previewing a pack stays free.
+- **Audience:** all community venues, not only halls and churches.
 
 ## Decisions still open
 
-- **Price:** £49 a year (current site) or Tetsuro's £29 one-off with a £19 early bird? Suggested compromise: £29 for the first year (£19 before 31 Jan), £15 a year for renewals, £79 for 3 to 10 venues, and partner licences.
-- **Audience:** halls and churches first (where the hirer link matters most), then sports clubs and pubs.
-- **Accounts and cloud save:** needed for multi-venue groups and for the newsletter and subscription plan. Supabase is the likely choice.
+- **Group and partner pricing** for venues with several sites, dioceses and county networks.
+- **Accounts and cloud save:** needed for multi-venue groups. Supabase is the likely choice.
 
 ## Notes
 

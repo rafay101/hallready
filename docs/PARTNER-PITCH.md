@@ -18,7 +18,7 @@
 - Group pricing for county networks, dioceses and governing bodies, with your logo on a co-branded landing page if you want one.
 - We keep the content in line with the Act and the statutory guidance, and email your members when it changes.
 
-**Price.** £49 per venue per year. Free to build and preview. Group and partner pricing on request.
+**Price.** £49 per venue for the first year, then £29 a year. Free to build and preview. Group and partner pricing on request.
 
 **Try it.** https://hallready.vercel.app · Guides: /martyns-law/village-halls, /churches, /sports-clubs, /pubs
 
@@ -93,5 +93,5 @@ Hi [Name], just bringing this back to the top of your inbox. If it's easier, I c
 ## Tips for sending
 
 - Send from a named person, not a no-reply address. Find the right adviser on the ACRE network's member list, the diocese's church buildings page, or the county sports partnership's club development team.
-- These are business contacts, so short, relevant emails with an easy way to opt out are fine under UK PECR. Don't add them to the newsletter unless they sign up.
+- Companies and CIOs can be emailed without prior consent if the email is relevant, says who you are and has an easy way to opt out. Check that the organisation is one of those first, because unincorporated groups may need to consent. Don't add anyone to the newsletter unless they sign up.
 - Fill in the trading name and contact details first, and test the links on a phone.
