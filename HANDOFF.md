@@ -74,7 +74,7 @@ Business model: free to build and preview. £49 for the first year, then £29 a 
 Status checked 24 December 2026.
 
 1. **Business email (by 29 December):** the domain gethallready.co.uk was bought and connected on 24 December. Next, set up hello@gethallready.co.uk with SPF, DKIM and DMARC. The inbox needs about a week of normal use before any outreach.
-2. **Business basics:** trading name, contact email and address (add them as the `NEXT_PUBLIC_*` env vars above so the legal pages fill in), sole trader or Ltd registration, a written split between the founders, and the ICO fee.
+2. **Business basics:** the trading name and contact email are live on the legal pages. Still needed: a mail forwarding address (set `NEXT_PUBLIC_BUSINESS_ADDRESS`, then redeploy; don't use a home address), partnership or Ltd registration, a written split between the founders, and the ICO fee.
 3. **Payments (before the first outreach email):** create a £29 yearly recurring price in Stripe, add the keys, set up the customer portal and do a test purchase. The outreach email gives the price, so venues need to be able to pay.
 4. **Before the first sale:** a solicitor review of the pack wording and disclaimer, plus professional indemnity insurance (about £600 to £1,500 in total, per Tetsuro's plan).
 5. **London outreach (planned from 5 January 2027):** 223 venues, up to 25 emails a day, Tuesdays to Thursdays. Check first that each one really runs a venue. The other 27 on the list are unincorporated charities and must not be cold emailed.
