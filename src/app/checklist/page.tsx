@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Martyn's Law one-page checklist · HallReady", robots: { index: false } };
 
@@ -39,7 +40,7 @@ export default function Checklist() {
           <h2>What you don&apos;t need</h2>
           <p>No bag searches, CCTV, guards, building works or paid training for the standard tier. Places of worship, schools and childcare stay in the standard tier at any size.</p>
           <h2>Do it in an evening</h2>
-          <p>HallReady writes your procedures from plain questions and gives every hirer a two-minute briefing link. Free to build at hallready.vercel.app</p>
+          <p>HallReady writes your procedures from plain questions and gives every hirer a two-minute briefing link. Free to build at {site.url.replace("https://", "")}</p>
         </section>
       </div>
       <footer>Not legal advice. Not produced or endorsed by the Home Office or the SIA. Check the statutory guidance at gov.uk.</footer>

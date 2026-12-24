@@ -4,8 +4,7 @@
 // NEXT_PUBLIC_BUSINESS_ADDRESS (optional postal address)
 export const site = {
   name: "HallReady",
-  // Set NEXT_PUBLIC_SITE_URL (e.g. https://gethallready.co.uk) once the domain is live.
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://hallready.vercel.app").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://gethallready.co.uk").replace(/\/$/, ""),
   tradingName: process.env.NEXT_PUBLIC_TRADING_NAME || "HallReady",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
   address: process.env.NEXT_PUBLIC_BUSINESS_ADDRESS || "",

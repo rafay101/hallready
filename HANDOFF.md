@@ -14,7 +14,7 @@ Business model: free to build and preview. £49 for the first year, then £29 a 
 
 | What | Where |
 |---|---|
-| Live site | https://hallready.vercel.app |
+| Live site | https://gethallready.co.uk |
 | Code | https://github.com/rafay101/hallready (branch `main`) |
 | Hosting | Vercel project `hallready` in Rafay's team. Ask Rafay to invite you to the team. |
 | Payments | Stripe (Rafay's account). Not switched on yet. |
@@ -71,9 +71,9 @@ Business model: free to build and preview. £49 for the first year, then £29 a 
 
 ## To do next, in order
 
-Nothing below has been started yet (checked 24 December 2026).
+Status checked 24 December 2026.
 
-1. **Domain and business email (by 29 December):** buy gethallready.co.uk at Cloudflare, connect it in Vercel, set `NEXT_PUBLIC_SITE_URL`, and set up hello@gethallready.co.uk with SPF, DKIM and DMARC. The inbox needs about a week of normal use before any outreach.
+1. **Business email (by 29 December):** the domain gethallready.co.uk was bought and connected on 24 December. Next, set up hello@gethallready.co.uk with SPF, DKIM and DMARC. The inbox needs about a week of normal use before any outreach.
 2. **Business basics:** trading name, contact email and address (add them as the `NEXT_PUBLIC_*` env vars above so the legal pages fill in), sole trader or Ltd registration, a written split between the founders, and the ICO fee.
 3. **Payments (before the first outreach email):** create a £29 yearly recurring price in Stripe, add the keys, set up the customer portal and do a test purchase. The outreach email gives the price, so venues need to be able to pay.
 4. **Before the first sale:** a solicitor review of the pack wording and disclaimer, plus professional indemnity insurance (about £600 to £1,500 in total, per Tetsuro's plan).

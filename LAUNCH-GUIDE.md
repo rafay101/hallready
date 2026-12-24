@@ -2,7 +2,7 @@
 
 > **Out of date since 24 December 2026.** The price and Stripe steps below have changed. Use `HANDOFF.md` instead.
 
-Live site: https://hallready.vercel.app (Vercel project "hallready" in your team)
+Live site: https://gethallready.co.uk (Vercel project "hallready" in your team)
 Source code: /mnt/project-files/hallready/ (Next.js). Built and tested 13 December 2026.
 
 ## What is built
