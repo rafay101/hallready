@@ -90,7 +90,7 @@ const contents: [string, string, string][] = [
   ["Part F", "Who does what", "Roles on the day, with back-ups."],
   ["Part G", "Hirers and shared use", "Rules for hirers and a ready-made hire agreement clause."],
   ["Part H", "SIA notification record", "What you told the regulator, and when."],
-  ["Part I", "One-page briefing", "For the noticeboard and every hirer."],
+  ["Part I", "One-page briefing", "For volunteers and every hirer."],
   ["Part J", "Briefing log", "Who you briefed, how and when."],
   ["Part K", "Annual review checklist", "Eight questions to ask once a year."],
   ["Part L–N", "Briefing cards, script and floor plan", "Cut-out cards for volunteers, a 10-minute talk and a plan template."],
@@ -350,7 +350,7 @@ export default function Home() {
               <div className="body">
                 <span className="n">Step 03</span>
                 <h3>Brief every hirer</h3>
-                <p>Send the link with each booking or pin up the QR poster. Hirers read, tick and give you a confirmation code.</p>
+                <p>Send the link with each booking or put the QR poster in the kitchen or office. Hirers read, tick and give you a confirmation code.</p>
               </div>
             </div>
           </div>
@@ -583,7 +583,7 @@ function HeroStage() {
         <span className="icon orange" style={{ width: 38, height: 38, borderRadius: 11, display: "grid", placeItems: "center" }}><QrIcon size={20} /></span>
         <div>
           <b>QR poster</b>
-          <span>Pinned by the door</span>
+          <span>On the kitchen wall</span>
         </div>
       </div>
     </div>

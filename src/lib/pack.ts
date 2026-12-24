@@ -57,6 +57,11 @@ export function buildPack(v: Venue): Section[] {
         {
           kind: "note",
           text:
+            "Keep the full pack somewhere private: it names your safer areas, locks and keys. Give volunteers and hirers the briefing (Part I) and cards (Part L) instead.",
+        },
+        {
+          kind: "note",
+          text:
             "This pack is a template to help you meet the standard tier duties. It is not legal advice and is not produced or endorsed by the Home Office or the Security Industry Authority. Check it against the latest official guidance before relying on it.",
         },
       ],
@@ -77,6 +82,8 @@ export function buildPack(v: Venue): Section[] {
             ["Greatest number reasonably expected at once (including staff and volunteers)", or(v.peakAttendance, blank)],
             ["How we worked it out", or(v.capacityMethod, blank)],
             ["How often we reach 200 or more", or(v.regularBookings, blank)],
+            ["When we are open, and who is usually on duty", blank],
+            ["Where people gather just outside (queues, car park, pavement)", blank],
           ],
         },
         {
@@ -250,7 +257,7 @@ export function buildPack(v: Venue): Section[] {
       id: "briefing",
       part: "Part I",
       title: `One-page briefing for volunteers and hirers: ${name}`,
-      intro: "Pin this up by the main door and give it to every hirer.",
+      intro: "Give this to every volunteer and hirer. It names your safer areas, so if you pin it up, use a kitchen or office wall, not a public one.",
       blocks: [
         { kind: "p", text: `Exits: ${exits}.` },
         { kind: "p", text: `Assembly points: ${assembly}.` },
@@ -272,7 +279,7 @@ export function buildPack(v: Venue): Section[] {
       id: "log",
       part: "Part J",
       title: "Briefing log",
-      intro: "Record each time someone is briefed on these procedures: volunteers, staff, trustees and hirers.",
+      intro: "Record each time someone is briefed on these procedures: volunteers, staff, trustees and hirers. ProtectUK also has free ACT Awareness online training.",
       blocks: [{ kind: "table", head: ["Date", "Name", "Role or hiring group", "How briefed", "Signature or confirmation code"], rows: [], blankRows: 14 }],
     },
     {
@@ -296,11 +303,12 @@ export function buildPack(v: Venue): Section[] {
         },
         {
           kind: "table",
-          head: ["Why our procedures are reasonable for this venue", "Our reasons"],
+          head: ["Our reasons", "Why it suits our building, volunteers and budget", "What we considered but left out, and why"],
           rows: [
-            ["Why these exits, safer areas and alerts suit our building", blank + blank],
-            ["What we can do with our volunteers, time and money", blank + blank],
-            ["What else we considered, and why we did not do it", blank + blank],
+            ["Evacuation", blank, blank],
+            ["Invacuation", blank, blank],
+            ["Lockdown", blank, blank],
+            ["Communication", blank, blank],
           ],
         },
         { kind: "table", head: ["Date reviewed", "Reviewed by", "Changes made"], rows: [], blankRows: 4 },
@@ -310,7 +318,7 @@ export function buildPack(v: Venue): Section[] {
       id: "cards",
       part: "Part L",
       title: "Volunteer briefing cards",
-      intro: "Print this page, cut out the four cards and keep them by the door, at the bar or in the stewards' folder.",
+      intro: "Print this page, cut out the four cards and keep them where volunteers can reach them and the public can't, such as behind the bar or in the stewards' folder.",
       blocks: [
         {
           kind: "cards",
@@ -348,7 +356,7 @@ export function buildPack(v: Venue): Section[] {
       id: "plan",
       part: "Part N",
       title: "Floor plan",
-      intro: "Sketch your building in the box, or stick a printed plan over it. Mark the symbols below. Keep a copy by the main door and with this pack.",
+      intro: "Sketch your building in the box, or stick a printed plan over it. Mark the symbols below. Keep it with this pack, not on public display.",
       blocks: [{ kind: "plan", legend: ["Exits", "Assembly points (outside)", "Safer areas", "Doors that lock", "Key safe", "Alarm, bell or PA", "Light and music switches", "First aid kit"] }],
     },
   ];

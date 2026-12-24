@@ -286,7 +286,7 @@ export default function PackView() {
               </p>
               <span className="eyebrow">Share with hirers</span>
               <h3>Briefing link</h3>
-              <p>Send it with every booking, or print the QR poster (Part O) for the door.</p>
+              <p>Send it with every booking, or print the QR poster (Part O) for the kitchen or office wall.</p>
               {qr && (
                 <div className="qrbox">
                   <img src={qr} alt="QR code for the briefing page" />

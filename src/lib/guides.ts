@@ -170,7 +170,7 @@ export const guides: Guide[] = [
       { q: "Several rooms are hired at once. Who is in charge?", a: "Name one person in charge for each busy session, usually the duty manager or key holder, and make sure each group's organiser has the briefing." },
       { q: "Do we need staff on the door?", a: "No. The standard tier asks for procedures that people know about, not door staff, searches or equipment." },
     ],
-    hirers: "Most centres are used by a rota of groups that never meet each other. Put the briefing link in every booking confirmation, pin the QR poster in each room and log who has confirmed.",
+    hirers: "Most centres are used by a rota of groups that never meet each other. Put the briefing link in every booking confirmation, put the QR poster in the kitchen or office and log who has confirmed.",
     checklist: [
       "Count your busiest times across the whole building.",
       "Agree who is responsible (trustees, association or council).",
