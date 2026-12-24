@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     title: "HallReady: Martyn's Law, sorted for community venues",
     description: "Your four procedures, a hirer briefing link and the record that shows you did it.",
   },
-  alternates: { canonical: "/" },
+  alternates: { canonical: "./" },
 };
 
 export const viewport = { themeColor: "#faf8f5" };
