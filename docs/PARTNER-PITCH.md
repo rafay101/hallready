@@ -1,97 +1,146 @@
 # HallReady partner pitch and email templates
 
-## One-page pitch
+Updated 24 December 2026. Hold these until one venue has used HallReady and can be the example.
+
+# One-page pitch
 
 **HallReady: Martyn's Law, sorted for the halls, churches and clubs you support.**
 
-**The problem.** The Terrorism (Protection of Premises) Act 2025 ("Martyn's Law") is expected to start in spring 2027. Any hall, church, clubhouse or pub where 200 or more people can be expected at once from time to time must notify the Security Industry Authority and have four written public protection procedures (evacuation, invacuation, lockdown and communication) that the people running events know about. Most of these buildings are run by volunteers, and most events are run by hirers who change every night. The official guidance is long, and blank templates leave committees to fill every gap themselves.
+## The problem
 
-**What HallReady does.**
-- Plain-English questions about exits, safer rooms, doors, alarms and contacts. A complete pack in under an hour.
-- Sixteen tidy pages: the four procedures, capacity evidence, roles, a hire agreement clause, cut-out volunteer briefing cards, a 10-minute briefing script, a floor-plan sheet, logs and a review checklist. Print, save as PDF or download an editable Word copy.
-- A two-minute briefing link and QR poster for every hirer, with a confirmation code for the venue's log. This is the part blank templates don't cover.
-- Ready-made sample answers for a village hall, a church, a sports club and a pub.
-- Answers stay in the venue's own browser. No accounts, no data held about the building.
+The Terrorism (Protection of Premises) Act 2025, known as Martyn's Law, is expected to start in spring 2027. Any hall, church, clubhouse or pub where 200 to 799 people can reasonably be expected at once, from time to time, must notify the Security Industry Authority (SIA) and have four procedures in place, so far as reasonably practicable: evacuation, invacuation, lockdown and communication. The people running events need to know them.
 
-**Why partner with us.**
-- Gives your members a practical next step after your Martyn's Law briefing or newsletter.
-- Group pricing for county networks, dioceses and governing bodies, with your logo on a co-branded landing page if you want one.
-- We keep the content in line with the Act and the statutory guidance, and email your members when it changes.
+At this level the law doesn't require a written document, but government guidance recommends one. Most of these buildings are run by volunteers, and many events are run by hirers who change from week to week.
 
-**Price.** £49 per venue for the first year, then £29 a year. Free to build and preview. Group and partner pricing on request.
+## What HallReady does
 
-**Try it.** https://gethallready.co.uk · Guides: /martyns-law/village-halls, /churches, /sports-clubs, /pubs
+- **Briefs every hirer.** A two-minute link and QR poster, with a confirmation code for the venue's log.
 
-*HallReady is not legal advice and is not produced or endorsed by the Home Office or the SIA.*
+- **Builds the pack.** Plain-English questions about exits, safer rooms, doors, alarms and contacts, answered in under an hour.
 
----
+- **Gives volunteers something to use.** Sixteen pages: the four procedures, capacity evidence, roles, a hire agreement clause, briefing cards, a 10-minute script, logs and a review checklist. Print it, save it as a PDF or edit it in Word.
 
-## Email 1: ACRE network village hall advisers
+- **Keeps building details private.** Answers stay in the venue's own browser, and no account is needed.
 
-**Subject:** A free Martyn's Law tool for your village halls
+The SIA's free planning tool is a good place for a committee to start. HallReady turns those decisions into things they can hand to volunteers and hirers.
 
-Hi [Name],
+## Why partner with us
 
-I'm [your name], one of the people behind HallReady, a small tool that helps volunteer-run village halls get ready for Martyn's Law before the duties start, expected in spring 2027.
+- Your members get a practical next step after your Martyn's Law briefing or newsletter.
 
-Most of the halls you advise will be in the standard tier if they regularly host 200 or more people. The hard part for them isn't understanding the law, it's writing four procedures for their building and making sure every hirer knows them. HallReady asks the committee plain questions, writes the pack, and gives them a briefing link and QR poster to send with every booking.
+- Group pricing for county networks, dioceses and governing bodies, by agreement.
 
-It is free to build and preview, so halls can try it at their next committee meeting: https://gethallready.co.uk/martyns-law/village-halls
+- We review the content against the Act and the statutory guidance, and email customers who ask for updates when it changes.
 
-Would it be useful if I sent a short write-up for your newsletter, or joined one of your hall network meetings for 10 minutes? We'd also be glad to talk about group pricing for halls in [county].
+## Price
 
-Thanks,
-[Name]
-[Phone] · [Email]
+£49 per venue for the first year, then £29 a year. Free to build and preview.
 
----
+**Try it:** [<u>https://gethallready.co.uk</u>](https://gethallready.co.uk) · [<u>Village halls</u>](https://gethallready.co.uk/martyns-law/village-halls) · [<u>Churches</u>](https://gethallready.co.uk/martyns-law/churches) · [<u>Sports clubs</u>](https://gethallready.co.uk/martyns-law/sports-clubs) · [<u>Sample pack</u>](https://gethallready.co.uk/sample-pack.pdf)
 
-## Email 2: Diocesan church buildings or safeguarding teams
+HallReady is not legal advice and is not produced or endorsed by the Home Office or the SIA.
 
-**Subject:** Helping parishes get ready for Martyn's Law
+# Email 1: village hall advisers
 
-Dear [Name],
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><strong>Subject: Martyn's Law help for your village halls</strong></p>
+<p>Hi [Name],</p>
+<p>I'm Rafay, one of two people behind HallReady, a small tool that helps volunteer-run village halls get ready for Martyn's Law before the duties start, expected in spring 2027.</p>
+<p>Halls that can expect 200 to 799 people at once, from time to time, will be in the standard tier. The hard part often isn't understanding the law. It's working out four procedures for their building and making sure every hirer knows them. The SIA's free planning tool is a good place to plan. HallReady asks the committee plain questions, writes the pack, and gives them a briefing link and QR poster to send with every booking.</p>
+<p>It's free to build and preview, then £49 for the first year and £29 a year after that. There's a village hall example here: <a href="https://gethallready.co.uk/martyns-law/village-halls"><u>https://gethallready.co.uk/martyns-law/village-halls</u></a></p>
+<p>Would it be useful if I sent a short write-up for your newsletter, or joined one of your hall network meetings for 10 minutes?</p>
+<p>Thanks,</p>
+<p>Muhammad Rafay + Tetsuro Kato<br />
+HallReady Team</p>
+<p><a href="https://gethallready.co.uk"><u>https://gethallready.co.uk</u></a></p>
+<p>We found your address on your website. How we use it: <a href="https://gethallready.co.uk/privacy#outreach"><u>https://gethallready.co.uk/privacy#outreach</u></a>. If you'd rather not hear from us, reply "no thanks" and we won't email again.</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
 
-Under the Terrorism (Protection of Premises) Act 2025, churches where 200 or more people can be expected at once, at Christmas, Easter, weddings or concerts, will need written public protection procedures and to notify the SIA. Places of worship always stay in the standard tier, so the task is procedures rather than security measures, but many PCCs will still not know where to start.
+# Email 2: diocesan church buildings teams
 
-HallReady is a simple online tool that walks a PCC through it in under an hour, including a briefing script for wardens and stewards and a briefing link for visiting organisers. There is a ready-made church example to look at: https://gethallready.co.uk/martyns-law/churches
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><strong>Subject: Helping parishes get ready for Martyn's Law</strong></p>
+<p>Dear [Name],</p>
+<p>Under the Terrorism (Protection of Premises) Act 2025, churches where 200 or more people can reasonably be expected at once, from time to time, will need to notify the SIA and have public protection procedures in place. Busy Christmas, Easter, wedding or concert congregations could bring a church into scope. Places of worship stay in the standard tier whatever their size. The law doesn't require a written document at that tier, but government guidance recommends one, and many PCCs may not know where to start.</p>
+<p>HallReady is a simple online tool that walks a PCC through it, including a briefing script for wardens and stewards and a briefing link for visiting organisers. It's free to build and preview, then £49 for the first year and £29 a year after that. There's a church example here: <a href="https://gethallready.co.uk/martyns-law/churches"><u>https://gethallready.co.uk/martyns-law/churches</u></a></p>
+<p>Could we send you a short guidance note for parish mailings?</p>
+<p>With best wishes,</p>
+<p>Muhammad Rafay + Tetsuro Kato<br />
+HallReady Team</p>
+<p><a href="https://gethallready.co.uk"><u>https://gethallready.co.uk</u></a></p>
+<p>We found your address on your website. How we use it: <a href="https://gethallready.co.uk/privacy#outreach"><u>https://gethallready.co.uk/privacy#outreach</u></a>. If you'd rather not hear from us, reply "no thanks" and we won't email again.</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
 
-Could we send you a short guidance note for parish mailings, or discuss a diocese-wide licence so parishes can use it at no cost to them?
+# Email 3: county sports partnerships
 
-With best wishes,
-[Name]
-[Phone] · [Email]
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><strong>Subject: Martyn's Law and grassroots clubhouses</strong></p>
+<p>Hi [Name],</p>
+<p>Many grassroots clubs may not realise that Martyn's Law could apply to them. Open pitches are usually out of scope, but a clubhouse that can expect 200 or more people from time to time, on finals day, at a presentation night or at a function, could be covered once the law starts, expected in spring 2027.</p>
+<p>HallReady helps club committees check whether they're likely to be covered and, if they are, work out the four procedures, brief duty volunteers and function hirers, and keep a record. It's free to build and preview, then £49 for the first year and £29 a year after that. There's a sports club example here: <a href="https://gethallready.co.uk/martyns-law/sports-clubs"><u>https://gethallready.co.uk/martyns-law/sports-clubs</u></a></p>
+<p>Would you be open to including it in a club bulletin, or talking about a member offer for [sport] clubs in [area]?</p>
+<p>Best regards,</p>
+<p>Muhammad Rafay + Tetsuro Kato<br />
+HallReady Team</p>
+<p><a href="https://gethallready.co.uk"><u>https://gethallready.co.uk</u></a></p>
+<p>We found your address on your website. How we use it: <a href="https://gethallready.co.uk/privacy#outreach"><u>https://gethallready.co.uk/privacy#outreach</u></a>. If you'd rather not hear from us, reply "no thanks" and we won't email again.</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
 
----
+# Follow-up, 7 to 10 days later
 
-## Email 3: County sports partnerships and national governing bodies
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p><strong>Subject: Re: Martyn's Law tool</strong></p>
+<p>Hi [Name],</p>
+<p>Just following up in case this got buried. If it's easier, I can send a 150-word piece you can drop straight into your next newsletter.</p>
+<p>This is my last email unless you'd like to hear more. If you'd rather not hear from us, reply "no thanks".</p>
+<p>Thanks,</p>
+<p>Muhammad Rafay + Tetsuro Kato<br />
+HallReady Team</p>
+<p><a href="https://gethallready.co.uk"><u>https://gethallready.co.uk</u></a></p></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
 
-**Subject:** Martyn's Law and grassroots clubhouses: a quick tool for clubs
+# Before you send
 
-Hi [Name],
+- Check each contact page on the day. The spreadsheet has the general inbox and the role to ask for. Add the person's name from the page then.
 
-Many grassroots clubs don't realise Martyn's Law may apply to them. Open pitches are usually out, but a clubhouse with controlled entry that reaches 200 people on finals day, a presentation night or a function can be in scope from spring 2027.
+- Check the organisation is a company or CIO. Other groups may need to agree first.
 
-HallReady helps club committees check whether they're covered and, if they are, write the four procedures, brief duty volunteers and function hirers, and keep the record. There's a sports club example here: https://gethallready.co.uk/martyns-law/sports-clubs
+- Put the first venue that has used HallReady into the second paragraph.
 
-Would you be open to including it in a club bulletin, or talking about a member offer for [sport] clubs in [area]?
-
-Best regards,
-[Name]
-[Phone] · [Email]
-
----
-
-## Follow-up (send 7 to 10 days later)
-
-**Subject:** Re: Martyn's Law tool
-
-Hi [Name], just bringing this back to the top of your inbox. If it's easier, I can send a 150-word piece you can drop straight into your next newsletter. Thanks, [Name]
-
----
-
-## Tips for sending
-
-- Send from a named person, not a no-reply address. Find the right adviser on the ACRE network's member list, the diocese's church buildings page, or the county sports partnership's club development team.
-- Companies and CIOs can be emailed without prior consent if the email is relevant, says who you are and has an easy way to opt out. Check that the organisation is one of those first, because unincorporated groups may need to consent. Don't add anyone to the newsletter unless they sign up.
-- Fill in the trading name and contact details first, and test the links on a phone.
+- Don't add anyone to the newsletter unless they sign up.
